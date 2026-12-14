@@ -79,7 +79,7 @@ CMS 经初始标记、并发标记、重新标记和并发清除，目标是缩�
 
 ### 8. JVM 为什么要划分新生代和老年代？
 
-> 来源：字节 Agent 开发一面，8 月 9 日；本轮追问：JVM 垃圾回收是怎样的？（[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)）
+> 来源：字节 Agent 开发一面，8 月 9 日；本轮追问：JVM 垃圾回收是怎样的？（[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)）；[bilibili 数据平台部一面](https://www.nowcoder.com/feed/main/detail/74770f9698074de8a4e806910d9ddcc0)；[快手 AI 应用开发一至三面](https://www.nowcoder.com/discuss/955480505846091776)
 
 依据是**弱分代假说**：绝大多数对象朝生夕死，少数对象会长期存活。新生代使用复制算法，回收频繁但只复制少量存活对象；经过多次回收仍存活的对象晋升老年代，老年代用标记整理等算法降低空间浪费。
 
@@ -89,6 +89,9 @@ CMS 经初始标记、并发标记、重新标记和并发清除，目标是缩�
 
 
 GC 通常从 GC Roots 出发做可达性分析，回收不可达对象；复制式收集会搬迁存活对象，标记整理会清除垃圾并压缩空间。部分收集器把标记、清扫或整理并发化，但仍需在安全点短暂停顿，并通过写屏障维护跨代或并发标记的正确性。
+
+**追问补充**：先按[虚拟机规范](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5)区分共享的堆、方法区与线程私有的栈、程序计数器等，再谈堆内的分代。分代不是所有 JVM 的固定内存布局。复制、标记清除与标记整理是回收策略，可结合 [HotSpot 实现说明](https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html)比较存活对象搬迁成本和碎片。
+
 ### 9. HashMap 在 JDK 7 和 JDK 8 中有哪些关键差异？
 
 > 来源：百度内容营销与广告一面，8 月 12 日；[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[携程AI 面试复盘](https://www.nowcoder.com/discuss/932274641865887744)；[九方智投 一面凉经](https://www.nowcoder.com/feed/main/detail/92efed84eb68493d82132e03b7e43ae0)；[快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512)
@@ -203,7 +206,7 @@ public final class Singleton {
 
 ### 17. 进程、线程、协程有什么区别？
 
-> 来源：百度后端一面，8 月 6 日；百度 Agent 开发二面，8 月 12 日；[百度 Agent 二面（FastAPI 异步追问）](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)；本轮追问：进程和线程有什么区别？浏览器为什么采用多进程架构？（[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)）；本轮追问：Goroutine跟Java线程池中的线程两者相比有什么区别？（[字节跳动Agent开发1面凉经](https://www.nowcoder.com/discuss/929406267141914624)）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)；本轮追问：阻塞状态的 goroutine 是怎么处理的？和线程有什么不同？ / goroutine 和线程切换的时候，有什么不同？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；[阿里云 Agent开发 一二面](https://www.nowcoder.com/feed/main/detail/fee780e1140147fbbad0f23a74e265c6)；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[网易互娱｜AI应用开发实习一面](https://www.nowcoder.com/feed/main/detail/2d982457b8b94da09fab383e275de93d)；[白犀牛 自动驾驶实习一、二面](https://www.nowcoder.com/discuss/946486023712780288)；[数盾股份 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/98d81ac1218340f39763399f11fca557)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[未注明公司 AI 工程技术面试](https://www.nowcoder.com/feed/main/detail/c66bd7dc631642758a84001b1343bcc0)
+> 来源：百度后端一面，8 月 6 日；百度 Agent 开发二面，8 月 12 日；[百度 Agent 二面（FastAPI 异步追问）](https://www.nowcoder.com/feed/main/detail/bca7dc14bd654e91b89792608111b211)；本轮追问：进程和线程有什么区别？浏览器为什么采用多进程架构？（[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)）；本轮追问：Goroutine跟Java线程池中的线程两者相比有什么区别？（[字节跳动Agent开发1面凉经](https://www.nowcoder.com/discuss/929406267141914624)）；[字节 aime 一面 9.10](https://www.nowcoder.com/feed/main/detail/ed5e9d17f26e489da94afbf1241b885e)；本轮追问：阻塞状态的 goroutine 是怎么处理的？和线程有什么不同？ / goroutine 和线程切换的时候，有什么不同？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；[阿里云 Agent开发 一二面](https://www.nowcoder.com/feed/main/detail/fee780e1140147fbbad0f23a74e265c6)；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[水滴AI全栈一面](https://www.nowcoder.com/feed/main/detail/ae70e9823b9f40cead0f8016b949b7c2)；[网易互娱｜AI应用开发实习一面](https://www.nowcoder.com/feed/main/detail/2d982457b8b94da09fab383e275de93d)；[白犀牛 自动驾驶实习一、二面](https://www.nowcoder.com/discuss/946486023712780288)；[数盾股份 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/98d81ac1218340f39763399f11fca557)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[字节跳动 AI 应用开发一、二面](https://www.nowcoder.com/feed/main/detail/c1fbd2d203714b129e4e09736be5006a)；[未注明公司 AI 工程技术面试](https://www.nowcoder.com/feed/main/detail/c66bd7dc631642758a84001b1343bcc0)；[人马文化实习一面](https://www.nowcoder.com/feed/main/detail/bf0ffd919e684f93aa736dc7bc7d6e31)；[泰康资产软件开发面试](https://www.nowcoder.com/feed/main/detail/a87ce11fb5e14f6faa941409d2fb970e)
 
 | 维度 | 进程 | 线程 | 协程 |
 |------|------|------|------|
@@ -224,6 +227,9 @@ FastAPI 中 `async def` 路由只有在等待真正的异步 IO 时，`await` �
 浏览器采用多进程可隔离标签页、渲染器和插件，单个页面崩溃或被攻击时不会直接拖垮整个浏览器，但会增加内存与进程通信开销。Goroutine由运行时复用少量线程调度，创建和切换轻；Java线程池管理的是内核线程，通常通过有界队列、拒绝策略控制并发，线程被阻塞时会占用池中资源。
 
 Goroutine 阻塞在 channel、锁或网络 IO 时会被运行时标记为等待，调度器可让出其所在线程去运行其他可运行 goroutine；若调用不可抢占的阻塞系统调用，可能占住线程，需异步化或隔离。切换主要保存用户态执行上下文，由运行时调度，通常不涉及线程级内核调度；线程阻塞则直接占用该线程并触发内核调度。
+
+**追问补充**：[Effective Go](https://go.dev/doc/effective_go#goroutines) 说明 goroutine 由运行时复用到多个系统线程上，不能套用单线程事件循环的结论。并发查询多个服务时还要限制在途数量，传播取消信号，保证接收方退出后发送方也能结束。
+
 ### 18. 一个进程的内存布局是什么？哪些区域容易溢出？
 
 > 来源：百度后端一面，8 月 6 日；百度内容营销与广告一面，8 月 12 日；[字节 AI Agent 研发一面](https://www.nowcoder.com/feed/main/detail/2ba7e96d48634777990b28c2cb322f40)
@@ -283,7 +289,7 @@ HTTP 是协议，RPC 是远程调用抽象，两者不在同一分类层级。RP
 
 ### 23. WebSocket 和 SSE 有什么区别？分别适合哪些通信场景？
 
-> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[字节跳动火山引擎方舟 Managed Agent 一面，8 月 13 日](https://www.nowcoder.com/discuss/917561494512861184)；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；本轮追问：除了 WebSocket 还可以用什么？除了 SSE 还可以用什么？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；本轮追问：使用 WebSocket 会引发什么其他问题？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)
+> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[字节跳动火山引擎方舟 Managed Agent 一面，8 月 13 日](https://www.nowcoder.com/discuss/917561494512861184)；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；本轮追问：除了 WebSocket 还可以用什么？除了 SSE 还可以用什么？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；本轮追问：使用 WebSocket 会引发什么其他问题？（[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[大疆一面](https://www.nowcoder.com/feed/main/detail/eb454eb1217b4506949ed563aab8be8e)；[启云方 AI 应用工程师二面](https://www.nowcoder.com/feed/main/detail/a46abe372e4445bc8c16c3b6def34e56)
 
 WebSocket 通常先通过 HTTP Upgrade 握手，再使用持久连接和独立帧协议，客户端与服务端都能主动发送文本或二进制消息。SSE 则是 `Content-Type: text/event-stream` 的长 HTTP 响应，只支持服务端向客户端推送 UTF-8 文本；客户端上行仍使用普通 HTTP 请求。
 
@@ -333,7 +339,7 @@ TCP 是字节流协议，没有消息边界。发送方多次 `write` 可能被�
 
 ### 27. 浏览器输入 URL 到页面返回，DNS 如何解析，局域网里怎么找到目标 MAC？
 
-> 来源：百度后端一面，8 月 6 日；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节跳动火山引擎agent开发秋招二面](https://www.nowcoder.com/feed/main/detail/329a57a7469045058209b214e387e32c)
+> 来源：百度后端一面，8 月 6 日；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节跳动火山引擎agent开发秋招二面](https://www.nowcoder.com/feed/main/detail/329a57a7469045058209b214e387e32c)；[泰康资产软件开发面试](https://www.nowcoder.com/feed/main/detail/a87ce11fb5e14f6faa941409d2fb970e)
 
 主要链路是 URL 解析和缓存检查、DNS 解析、路由选择、ARP/NDP 获取下一跳链路地址、建立 TCP（HTTPS 还要 TLS）、发送 HTTP 请求、服务端经网关/应用/存储处理后返回，浏览器再解析渲染并加载子资源。
 
@@ -347,7 +353,7 @@ DNS 通常先查浏览器/系统缓存，再交给递归解析器；缓存未命
 
 ### 28. HTTP/2 相比 HTTP/1.1 做了什么优化？SSE 和普通 HTTP 有什么关系？
 
-> 来源：百度后端一面，8 月 6 日；MetaApp 前端一面，8 月 12 日；本轮追问：HTTP 有什么缺点？如何改进？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)
+> 来源：百度后端一面，8 月 6 日；MetaApp 前端一面，8 月 12 日；本轮追问：HTTP 有什么缺点？如何改进？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 HTTP/2 使用二进制分帧，在一个 TCP 连接上多路复用多个流，并提供 HPACK 头部压缩和流优先级等能力，解决 HTTP/1.1 应用层队头阻塞和大量重复头部问题。但它仍运行在单个 TCP 连接上，丢包时可能产生传输层队头阻塞，这也是 HTTP/3 改用 QUIC 的原因之一。
 
@@ -391,7 +397,7 @@ undo log 记录旧版本，用于事务回滚和 MVCC；redo log 是 InnoDB 的�
 取舍看业务是否需要事务内重复读一致：报表、校验等依赖稳定快照时保留 RR；单条查询更关注读取较新已提交数据、并发写入多且可接受前后读不同，可用 RC。降级前检查是否依赖一致快照，并验证不可重复读、幻读和锁等待对业务的影响。
 ### 32. 索引为什么快，哪些场景会失效？
 
-> 来源：滴滴、字节、快手面经，7 月 23–30 日；本轮追问：联合索引在哪些场景下会失效？（[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)）；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；本轮追问：联合索引 (A, B, C)，如果条件只有A和B的等值条件，还可以使用这个索引吗？ / 如果只有B = 某值 AND C = 某值，索引会怎么走？ / 如果条件是A = 某值 AND C = 某值，中间没有B，索引怎么走？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；本轮追问：最左前缀匹配是什么原理？为什么会失效？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[满帮ai全栈](https://www.nowcoder.com/discuss/941738854376087552)；[快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)
+> 来源：滴滴、字节、快手面经，7 月 23–30 日；本轮追问：联合索引在哪些场景下会失效？（[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)）；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；本轮追问：联合索引 (A, B, C)，如果条件只有A和B的等值条件，还可以使用这个索引吗？ / 如果只有B = 某值 AND C = 某值，索引会怎么走？ / 如果条件是A = 某值 AND C = 某值，中间没有B，索引怎么走？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；本轮追问：最左前缀匹配是什么原理？为什么会失效？（[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)）；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[满帮ai全栈](https://www.nowcoder.com/discuss/941738854376087552)；[快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[未注明公司 Agent 技术面试](https://www.nowcoder.com/feed/main/detail/34dd692b16c84c059daeb00866533d96)；[小红书 PE AI 与全栈一面](https://www.nowcoder.com/feed/main/detail/eb319df6903245df94f787a97205c73c)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 B+ 树降低磁盘页访问并支持有序范围扫描。常见无法有效利用索引的情况包括对列做函数/运算、隐式类型转换、`LIKE '%x'`、不满足联合索引最左前缀、选择性太差导致优化器主动全表扫。`IS NULL`、`!=`、`OR` 不是绝对失效，必须结合数据分布和执行计划判断。
 
@@ -407,6 +413,9 @@ B+ 树降低磁盘页访问并支持有序范围扫描。常见无法有效利�
 
 
 联合索引通常按最左前缀使用：跳过首列、首列使用范围或不等式后再依赖后列、列间断条件，都会使后续列难以用于定位；排序顺序不匹配时也可能无法充分利用。最终应以 EXPLAIN 的 key、key_len、rows 和 Extra 验证。
+
+**追问补充**：订单表有一百列，不代表要建一百个索引。先按慢查询与访问频率列出查询形状，再检查现有索引能否覆盖常用前缀。每条新增索引都要用读取收益对照写放大与空间成本。
+
 ### 33. 两个请求并发更新同一行会怎样？
 
 > 来源：百度后端一面，7 月 30 日；[小红书/百度 Agent 开发实习一面](https://www.nowcoder.com/feed/main/detail/e319aadc79a9479397a6661a7f5ca088)；[快手大模型agent研发一面](https://www.nowcoder.com/discuss/932315325276618752)
@@ -441,7 +450,7 @@ JSON 类型适合结构有弹性、不是每个字段都参与关系约束的扩
 
 ### 36. InnoDB 如何实现 ACID 和事务隔离？
 
-> 来源：百度后端一面，8 月 6 日；百度内容营销与广告一面，8 月 12 日；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)
+> 来源：百度后端一面，8 月 6 日；百度内容营销与广告一面，8 月 12 日；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 - 原子性：undo log 支持回滚。
 - 一致性：由原子性、隔离性、持久性以及业务约束共同保证。
@@ -458,7 +467,7 @@ InnoDB 默认可重复读。快照读主要靠 MVCC，当前读会加记录锁�
 
 ### 37. B 树和 B+ 树有什么区别？MySQL 为什么用 B+ 树索引？
 
-> 来源：百度后端一面，8 月 6 日；[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)；[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)；[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)；本轮追问：相比没有索引，查询效率提高多少？如何从复杂度角度计算？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；[记录最爽，不折腰的一次面试：小红书秋招一面](https://www.nowcoder.com/feed/main/detail/bebc8a5d22d141d09efc4e0a74031365)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)
+> 来源：百度后端一面，8 月 6 日；[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)；[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；[字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)；[【面经】字节/AI 应用工程师 一面挂经……](https://www.nowcoder.com/discuss/933023499399024640)；本轮追问：相比没有索引，查询效率提高多少？如何从复杂度角度计算？（[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)）；[记录最爽，不折腰的一次面试：小红书秋招一面](https://www.nowcoder.com/feed/main/detail/bebc8a5d22d141d09efc4e0a74031365)；[0924恒生电子｜AI 应用开发工程师 ｜AI面](https://www.nowcoder.com/feed/main/detail/5e0a75e9cf4941a9861b1948fb7f4e60)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512)；[快手 一面](https://www.nowcoder.com/feed/main/detail/ae703fcc0bd34d2797702681ada7f2b0)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 B 树的内部节点和叶子都可保存记录；B+ 树的内部节点只存键和子指针，完整记录集中在叶子，叶子还按顺序相连。同样页大小下，B+ 树内部节点能容纳更多键，树更矮、随机 IO 更少；叶子链表又适合范围扫描和排序。
 
@@ -472,6 +481,9 @@ InnoDB 聚簇索引叶子存整行，二级索引叶子存主键，因此通过�
 
 
 复杂度上，含索引的等值或范围定位通常约为 O(log_B N)，B 为每页可容纳的键数；全表扫描约为 O(N)。实际收益还取决于选择性、数据是否在缓存、回表次数及是否覆盖索引，不能仅由复杂度直接换算成固定倍数。
+
+**追问补充**：哈希表擅长等值查找，不能按键序直接做范围扫描，见 [MySQL 索引比较](https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html)。跳表可以有序遍历，关键差异在于页布局与访问局部性；评价磁盘索引要数一次查询触及多少页，而不只是比较渐进复杂度。
+
 ### 38. MySQL 主从复制和高可用怎么设计？
 
 > 来源：百度后端一面、字节后端社招一面，8 月 6 日；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[移动卓望AI面10.17](https://www.nowcoder.com/feed/main/detail/2dcc16b1678d42beac2c7f5270f6ff0c)；[百度 一面](https://www.nowcoder.com/feed/main/detail/74481a7b176142a188400c93f598aea7)
@@ -512,21 +524,25 @@ String 用于缓存、计数和位图；Hash 存对象字段；List 适合顺序
 Redis 还可用于分布式锁、限流、会话与临时状态、发布订阅，以及用 Streams 做可确认、可重放的消息流。使用时需关注持久化、过期策略、故障转移和消息可靠性，不能默认等同于专业 MQ。
 ### 41. Redis 单线程为什么仍然快？阻塞会造成什么影响？
 
-> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[字节中国交易与广告 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/b34f6902e8544fe2953696ed52e49dba)；本轮追问：项目中使用过什么缓存？Redis为什么快？（[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)）；[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)
+> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[字节中国交易与广告 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/b34f6902e8544fe2953696ed52e49dba)；本轮追问：项目中使用过什么缓存？Redis为什么快？（[度小满AI全栈一面](https://www.nowcoder.com/discuss/931241025345978368)）；[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[记忆张量-大模型全栈实习一面](https://www.nowcoder.com/feed/main/detail/2359e337039240e39a7f4acd6c00c29f)；[腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c)
 
 内存访问、高效结构和 IO 多路复用让单线程事件循环可以高效处理大量短命令，并避免命令执行时的锁竞争。一旦执行大 Key 操作、复杂集合命令、同步删除或 fork/磁盘抖动，后续请求会排队，尾延迟迅速升高。治理依赖慢日志、拆 Key、渐进式操作、`UNLINK` 和实例隔离。
 
 **追问补充**：串行只保证单条命令执行不并发，多个客户端的读改写仍可能交错，形成丢失更新或检查后失效；应使用原子命令、Lua、MULTI/EXEC 或 WATCH。Redis 6 的 I/O 多线程主要处理网络读写，命令执行和 Key 修改仍由主线程串行完成，并非多个线程并发改同一 Key。
 
+**追问补充**：别把差距归因于“一个在内存，一个读磁盘”。[InnoDB Buffer Pool](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html) 也缓存表和索引页。比较相同大小的单键读取时，先区分热缓存和冷缓存，再看网络往返、执行计划、事务与一致性开销，以及返回值大小。
+
 ---
 
 ### 42. Redis `ZSet` 的底层结构是什么？
 
-> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[算能科技 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/f832cb9f9c494fbfad7e492bada7ec19)
+> 来源：滴滴 AI Agent 后端面经，7 月 23 日；[算能科技 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/f832cb9f9c494fbfad7e492bada7ec19)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)
 
 小规模集合可使用紧凑编码；达到阈值后通常由哈希表和跳表组成。哈希表支持按成员 O(1) 找分数，跳表支持按分数排序和范围查询，平均 O(log n) 插入删除。两套结构保存相同成员，是用空间换取两类查询效率。
 
 跳表查找从最高层向右移动，越过目标前停下后逐层下沉；插入先记录每层前驱，再按随机层高接入多层 forward 指针；删除使用同一组前驱摘除目标，并在最高层变空时降低当前层数。随机层高让期望查找、插入和删除为 O(log n)，但最坏仍可能退化为 O(n)。ZSet 还要按 `score + member` 保持稳定顺序，并同步维护字典，不能把跳表单独当成完整 ZSet。
+
+**追问补充**：热度榜可以用成员标识和分数维护顺序，参见 [Redis 有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)。若要按小时衰减，直接累计总分并不会自动过期，可按时间分桶汇总；同时关注热门榜单集中写入同一个键的压力。
 
 ---
 
@@ -639,7 +655,7 @@ Sentinel 周期探测实例，单个 Sentinel 判定主观下线后，与其他 
 
 ### 53. 消息队列如何处理顺序、重复和丢失？
 
-> 来源：拼多多提前批一面，7 月 30 日；快手测开一面，8 月 12 日；[美团AI全栈一面，AICoding把我整不会了](https://www.nowcoder.com/discuss/929871920625963008)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；本轮追问：消息队列重复消息怎么解决？如何使用幂等 ID，并给出伪代码？能不能用布隆过滤器？（[淘天供应链ai应用研发一面](https://www.nowcoder.com/feed/main/detail/8656f1483ebd441bac7c17c313e5394a)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[(秋招) 10.15 - 银泰百货 - 银泰星AI工程师 - 一面](https://www.nowcoder.com/discuss/942055584050733056)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)
+> 来源：拼多多提前批一面，7 月 30 日；快手测开一面，8 月 12 日；[美团AI全栈一面，AICoding把我整不会了](https://www.nowcoder.com/discuss/929871920625963008)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；本轮追问：消息队列重复消息怎么解决？如何使用幂等 ID，并给出伪代码？能不能用布隆过滤器？（[淘天供应链ai应用研发一面](https://www.nowcoder.com/feed/main/detail/8656f1483ebd441bac7c17c313e5394a)）；[度小满 - AI 全栈研发 - 二面](https://www.nowcoder.com/feed/main/detail/0bed1f22b62145f480d2c10c5ffd7951)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[(秋招) 10.15 - 银泰百货 - 银泰星AI工程师 - 一面](https://www.nowcoder.com/discuss/942055584050733056)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c)
 
 - **顺序**：同一业务键路由到同一分区/队列，分区内单消费者或严格串行；全局顺序会牺牲吞吐。
 - **重复**：MQ 通常只能提供至少一次，消费端用业务唯一键、去重表或状态机实现幂等。
@@ -655,6 +671,9 @@ Sentinel 周期探测实例，单个 Sentinel 判定主观下线后，与其他 
 
 
 消费时以业务幂等 ID 建唯一约束，伪代码：`if insert_if_absent(id): handle(msg); commit(); ACK`，失败则回滚重试；布隆过滤器只能作前置加速，存在误判且不能防并发，不能替代持久化去重表。
+
+**追问补充**：端到端只生效一次不能仅凭队列的投递声明。用唯一业务号把消费记录和本地变更放进一个事务；调用外部服务时还需对方支持幂等或结果查询。测试时在业务提交后、确认消息前中止进程，验证重投不会再次扣减。
+
 ### 54. MQ 突然积压，怎么定位？消息队列在架构中承担什么职责？
 
 > 来源：百度秋招后端一面，7 月 30 日；快手测开一面，8 月 12 日；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[网易有道agent凉经](https://www.nowcoder.com/feed/main/detail/1a1b6af64ee440ffb7919636cacd803a)
@@ -716,7 +735,7 @@ MQ 的核心职责是异步解耦、削峰填谷、广播事件和失败重试�
 
 ### 59. QPS 突增 10 倍，系统如何保证不崩？
 
-> 来源：小红书数据库智能化一面，8 月 10 日；百度秋招后端一面，7 月 30 日；本轮追问：设计一个能够支撑 10 万 QPS、并可继续水平扩展的商品详情查询服务。底层只有一张存储商品详情的 MySQL 表，直播间用户点击商品后会调用该服务；管理端修改价格后，C 端用户也需要看到新价格。（[小红书 Agent 平台研发一面](https://www.nowcoder.com/discuss/931189826643066880)）；本轮追问：十万、百万 QPS 下的业务架构如何设计（[携程AI 面试复盘](https://www.nowcoder.com/discuss/932274641865887744)）；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)
+> 来源：小红书数据库智能化一面，8 月 10 日；百度秋招后端一面，7 月 30 日；本轮追问：设计一个能够支撑 10 万 QPS、并可继续水平扩展的商品详情查询服务。底层只有一张存储商品详情的 MySQL 表，直播间用户点击商品后会调用该服务；管理端修改价格后，C 端用户也需要看到新价格。（[小红书 Agent 平台研发一面](https://www.nowcoder.com/discuss/931189826643066880)）；本轮追问：十万、百万 QPS 下的业务架构如何设计（[携程AI 面试复盘](https://www.nowcoder.com/discuss/932274641865887744)）；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[小红书 AI 全栈二面](https://www.nowcoder.com/discuss/945056130978394112)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[云豹智能技术面](https://www.nowcoder.com/discuss/953382799631777792)
 
 入口层做鉴权、令牌桶限流和请求优先级；无状态服务水平扩容；热点读使用多级缓存和请求合并；慢任务进入队列削峰；DB 通过索引、连接池上限、读写分离和批处理保护。每个下游都要有超时、熔断和隔离舱，避免一个依赖拖垮全部线程。
 
@@ -888,11 +907,13 @@ HTTPS 抓包默认只能看到地址、握手和流量特征，看不到明文�
 
 ### 74. `git merge` 和 `git rebase` 有什么区别？项目中如何选择？
 
-> 来源：视频 b 二面
+> 来源：视频 b 二面；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/discuss/952586760465207296)
 
 `merge` 保留原有提交和分叉关系，并用合并提交连接两条历史；`rebase` 把一组提交重新播放到新基线，提交 ID 会改变，但历史更线性。两者最终都能整合代码，区别主要在历史语义和协作风险。
 
 尚未共享的个人分支可在合入前 rebase，便于整理提交；已经发布、多人依赖或受保护的分支通常用 merge，避免改写他人历史。确需更新共享分支时要先协调，并使用 `--force-with-lease` 而不是无条件强推；复杂 rebase 还要逐提交解决冲突并重新测试。
+
+**追问补充**：冲突解决前先确认两侧分别要保留的行为，不能只让冲突标记消失。合并后跑双方回归集，特别检查“代码没有冲突、接口语义却改变”的情况。
 
 ---
 
@@ -952,11 +973,13 @@ SSR 在服务端生成可直接展示的 HTML，通常有利于首屏和搜索�
 
 ### 80. DDD 和 MVC 有什么区别？为什么 Domain 层不应依赖 Infrastructure 层？
 
-> 来源：小红书开发实习一面
+> 来源：小红书开发实习一面；[bilibili 数据平台部一面](https://www.nowcoder.com/feed/main/detail/74770f9698074de8a4e806910d9ddcc0)
 
 MVC 主要组织交互和展示职责，DDD 关注复杂业务的领域建模、限界上下文、聚合及不变量，两者不在同一抽象层级，也可以同时使用。常见分层是接口/展示层、应用层、领域层和基础设施层：应用层编排用例，领域层表达业务规则，基础设施层实现数据库、消息和外部服务适配。
 
 Domain 通过自己定义的仓储等接口依赖抽象，Infrastructure 反向实现这些接口，使核心规则可独立测试和演进。充血模型把行为和不变量放进领域对象；简单 CRUD 若没有复杂规则，强行套完整 DDD 只会增加映射和调用层级。
+
+**追问补充**：在典型 Java 服务里，Controller 负责协议转换和输入检查，Service 编排业务并界定事务，Mapper 实现持久化。若业务只通过接口依赖存储，就能用内存实现单测。简单查询不必为每一层复制一套完全相同的对象。
 
 ---
 
@@ -986,7 +1009,7 @@ ZooKeeper 没有脱离环境的固定 QPS。结果取决于读写比例、数据
 
 ### 83. 特征依赖形成 DAG 时，如何处理超时、降级、缓存和请求去重？
 
-> 来源：小舒一面；本轮追问：串行改并行后是否应调整各 RPC 和整条分支的超时？（[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)）；本轮追问：工具之间有依赖，怎么并行执行并处理错误？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)
+> 来源：小舒一面；本轮追问：串行改并行后是否应调整各 RPC 和整条分支的超时？（[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)）；本轮追问：工具之间有依赖，怎么并行执行并处理错误？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
 
 先把特征计算建模为有向无环图，显式标记依赖、关键性和每个节点的预算。调度器并行执行互不依赖的节点并传播全局 deadline；关键前置失败时取消无意义的下游任务，非关键特征超时则使用默认值、最近一次成功值或降级模型，同时把降级信息传给最终结果。
 
@@ -994,13 +1017,15 @@ ZooKeeper 没有脱离环境的固定 QPS。结果取决于读写比例、数据
 
 **追问补充**：Reranker 超时时返回超时前的召回或粗排结果，并保留候选顺序；结果中显式标记reranker_timeout、fallback_stage和降级原因，便于调用方区分正常精排与降级结果，并分别统计质量和超时率。
 
+**追问补充**：首页依赖二三十个下游时，先画出推荐列表到内容详情的依赖，把可并行的图片、位置等调用批量化。按剩余时间分配超时预算，隔离非关键下游的并发；验证图片服务变慢时，主列表仍能按时返回。
+
 ---
 
 ## 身份认证与会话
 
 ### 84. Cookie、Session 和 JWT 有什么区别？JWT 的结构和验签流程是什么？
 
-> 来源：[字节跳动火山引擎方舟 Managed Agent 一面，8 月 13 日](https://www.nowcoder.com/discuss/917561494512861184)；本轮追问：用户信息 Token 放在 Header 还是 Cookie？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；[得物 MLOps 和 Agent 实习面试](https://www.nowcoder.com/feed/main/detail/9b098d808abd4bd3921a6c189b0daaf3)
+> 来源：[字节跳动火山引擎方舟 Managed Agent 一面，8 月 13 日](https://www.nowcoder.com/discuss/917561494512861184)；本轮追问：用户信息 Token 放在 Header 还是 Cookie？（[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)）；[得物 MLOps 和 Agent 实习面试](https://www.nowcoder.com/feed/main/detail/9b098d808abd4bd3921a6c189b0daaf3)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
 
 Cookie 是浏览器按域、路径等规则保存并随请求发送的小型键值载体，不等于认证方案；Session 是服务端保存的会话状态，客户端通常只在 Cookie 中携带随机 Session ID；JWT 是一种 Token 格式，既可以放在 `Authorization` 请求头，也可以放进 Cookie。因此三者不在同一层级，`Session ID + Cookie` 和 `JWT + Cookie` 都成立。Session 容易即时撤销，但分布式部署需要共享会话；JWT 便于多个服务本地验证，但体积更大，令牌中的权限也可能过时。
 
@@ -1204,11 +1229,13 @@ InnoDB 在可重复读下对索引记录及其前方间隙加锁，阻止其他�
 
 ### 106. 大文件分片上传和断点续传如何设计？
 
-> 来源：华为通用软件开发一面，8 月 12 日；[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[cherrystudio面试](https://www.nowcoder.com/feed/main/detail/84ecd256fe4d4a1597a0f29f18f853fb)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[广东亿迅科技 日常实习面试](https://www.nowcoder.com/feed/main/detail/7cfb34fbb0c14b39b92874e84cc4344e)
+> 来源：华为通用软件开发一面，8 月 12 日；[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[cherrystudio面试](https://www.nowcoder.com/feed/main/detail/84ecd256fe4d4a1597a0f29f18f853fb)；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[广东亿迅科技 日常实习面试](https://www.nowcoder.com/feed/main/detail/7cfb34fbb0c14b39b92874e84cc4344e)；[大疆一面](https://www.nowcoder.com/feed/main/detail/eb454eb1217b4506949ed563aab8be8e)
 
 初始化任务后返回 upload ID、分片大小和已存在分片；每片携带序号、长度、哈希和幂等键，可并行上传并查询缺失列表。服务端保存位图/状态，校验单片后落临时存储，全部到齐再按序合并并校验整体哈希，最后原子发布。重复、乱序和客户端重连不能产生重复数据；过期任务清理临时分片，合并与业务记录更新需要可恢复状态机。
 
 **追问补充**：支持文件上传：分片内容通常写入对象存储或临时文件，上传 ID、分片序号、哈希和状态放在数据库；完成校验后通过对象存储合并或生成最终对象，并保存文件元数据与访问权限。
+
+**追问补充**：手机端按文件指纹和上传 ID 保存进度，网络切换后向服务端确认已接收的分片再续传。合并时校验总长度和摘要，转码与缩略图异步执行，不让移动端一直等待处理完成。
 
 ---
 
@@ -1384,7 +1411,7 @@ Keep-Alive 表示一个 TCP/QUIC 连接可承载多个 HTTP 请求；连接池�
 
 ### 127. HTTP/1.1、HTTP/2 和 HTTP/3 的核心差异是什么？
 
-> 来源：深信服 Agent 开发一面；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)
+> 来源：深信服 Agent 开发一面；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 HTTP/1.1 文本协议，持久连接但并发常需多连接；HTTP/2 二进制帧、头部压缩和流多路复用，但 TCP 丢包会阻塞同连接所有流；HTTP/3 基于 QUIC/UDP，每个流独立可靠传输，降低传输层队头阻塞并支持更快握手和连接迁移。HTTP/3 不是不可靠 UDP 直传，可靠性由 QUIC 实现；选型还受代理、网络和 CPU 成本影响。
 
@@ -1432,7 +1459,7 @@ Kubernetes 的 CNI 不是一种固定网络模式，而是节点侧配置 Pod �
 
 ### 132. 实时热点榜单在高并发下如何设计数据结构、缓存、数据库与一致性？
 
-> 来源：字节 Agent 开发一面，2026 年 8 月 24 日；本轮追问：历史访问预热若热点变化，有什么副作用，怎样识别新热点？ / 你提到的近似统计结构怎样工作，能不能找出 Top K 热点 Key？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)
+> 来源：字节 Agent 开发一面，2026 年 8 月 24 日；本轮追问：历史访问预热若热点变化，有什么副作用，怎样识别新热点？ / 你提到的近似统计结构怎样工作，能不能找出 Top K 热点 Key？（[9.15秋招东方财富AI应用一面](https://www.nowcoder.com/feed/main/detail/d406314e733c4fc8945637ce5d06cdcf)）；[字节 260907 一面面经](https://www.nowcoder.com/discuss/935858952644939776)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)
 
 先定义榜单窗口、分数函数、去重口径、更新延迟和精确度要求。写入链路把浏览、点赞等事件追加到消息队列，由流处理按内容 ID 聚合并计算时间衰减分数；热点候选可按时间分桶维护，在线 Top-N 使用 Redis Sorted Set 或分片 Top-K，避免每次请求扫描全量数据。读侧通过本地缓存/CDN 和 Redis 提供版本化榜单，数据库或数据湖保存事件与聚合结果，承担审计、重算和容灾，而不是让关系库直接承受每次排行更新。
 
@@ -1600,11 +1627,13 @@ C 接口常用函数指针加 `void* context`，由回调把 context 转回业�
 
 ### 147. C/C++ 从预处理到链接经历哪些阶段？每阶段常见错误如何定位？
 
-> 来源：[飞腾 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)
+> 来源：[飞腾 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/90c405df0a0f4dd99298768496b0c942)；[华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152)
 
 预处理阶段展开宏、处理条件编译并包含头文件；编译阶段完成词法语法、类型检查和优化，生成汇编或中间表示；汇编阶段把汇编转成含符号表与重定位信息的目标文件；链接阶段合并目标文件和库、解析符号与重定位，生成可执行文件或共享库。实际工具链可能把多个阶段合并执行，但职责仍可区分。
 
 宏展开、缺头文件通常在预处理阶段暴露；类型和模板实例化问题多为编译错误；非法指令或汇编语法属于汇编阶段；undefined reference、重复定义和 ABI 不兼容属于链接问题。定位时先保留完整命令行和第一处错误，再用 `-E`、`-S`、`-c` 分阶段输出，结合 `nm/readelf/objdump` 检查符号，不要把所有构建失败都归为“编译器报错”。
+
+**追问补充**：[GCC 驱动选项](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html)中的 `-E`、`-S`、`-c` 分别停在预处理、生成汇编、生成目标文件之后。也可用 [Clang](https://clang.llvm.org/docs/CommandGuide/clang.html) 对照检查同一源文件。缺声明和缺符号定义要在不同阶段排查。
 
 ---
 
@@ -1676,7 +1705,7 @@ Redis 的顶层 keyspace 通常使用哈希字典，单 key 的值再按 String�
 
 ### 154. InnoDB 的聚簇索引和二级索引分别存什么？主键与普通索引查询如何回表？
 
-> 来源：影石 Java 后端一面，2026 年 8 月 11 日；[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[字节跳动Agent开发1面凉经](https://www.nowcoder.com/discuss/929406267141914624)；[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；本轮追问：上述查询在索引树上具体是什么流程？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)
+> 来源：影石 Java 后端一面，2026 年 8 月 11 日；[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[字节跳动Agent开发1面凉经](https://www.nowcoder.com/discuss/929406267141914624)；[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；本轮追问：上述查询在索引树上具体是什么流程？（[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)）；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)
 
 InnoDB 的聚簇索引叶子节点保存整行数据，一张表只有一个聚簇组织顺序，通常由主键承担；没有合适主键时会选择可用唯一键或生成隐藏行 ID。二级索引叶子保存索引列和主键值，因此通过普通电话号码索引查询未覆盖字段时，要先取得主键，再访问聚簇索引完成回表。
 
@@ -1714,7 +1743,7 @@ MySQL CDC 通常读取 binlog，Row 格式可提供行级变更，并通过 file
 
 ### 157. Spring 的 IoC 与 DI 是什么？Bean 可以通过哪些方式注册和注入？
 
-> 来源：影石 Java 后端一面，2026 年 8 月 11 日；本轮追问：Spring自动装配（[浙江未讯科技](https://www.nowcoder.com/feed/main/detail/b6822699408a4ab1906c32a1e0fc7517)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)
+> 来源：影石 Java 后端一面，2026 年 8 月 11 日；本轮追问：Spring自动装配（[浙江未讯科技](https://www.nowcoder.com/feed/main/detail/b6822699408a4ab1906c32a1e0fc7517)）；[美团一面全栈开发日常实习面经](https://www.nowcoder.com/feed/main/detail/95e9fc44397d4118ba3946ef0d33b6da)；[华宇信息 Agent 开发社招面试](https://www.nowcoder.com/feed/main/detail/cdf15b93310e40f6936168a93db504c7)；[快手 AI 应用开发一至三面](https://www.nowcoder.com/discuss/955480505846091776)
 
 IoC 表示对象创建、依赖装配和生命周期从业务代码交给容器；DI 是实现 IoC 的主要方式。Bean 可通过组件扫描、`@Bean` 工厂方法、`@Import`、XML 或程序化 `registerBean` 注册。依赖可用构造器、Setter 或字段注入；构造器注入能表达必需依赖、支持不可变对象和测试，通常应优先。
 
@@ -1728,9 +1757,12 @@ IoC 表示对象创建、依赖装配和生命周期从业务代码交给容器�
 
 
 自动装配是容器按类型、名称或限定符等候选规则解析依赖并注入；可用 @Autowired、@Resource、@Inject，也可配合 @Primary、@Qualifier 消除多个候选。无候选或多候选且未消歧会启动失败，应通过构造器和容器日志验证实际装配结果。
+
+**追问补充**：IoC 回答谁负责创建和装配对象，AOP 回答日志、事务等横切逻辑怎样应用到调用。注入了依赖不等于每次调用都会经过切面，还要确认调用是否经过 [Spring 代理](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)。
+
 ### 158. Redis 的 RDB、AOF 和混合持久化分别如何工作？线上怎样选？
 
-> 来源：京东后端开发一面，2026 年 8 月 20 日；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；本轮追问：Redis 宕机会丢失状态，这个弊端怎么处理？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：Redis 断电了、数据丢了怎么办？（[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)）；本轮追问：Redis宕机如何恢复？（[九方智投 一面凉经](https://www.nowcoder.com/feed/main/detail/92efed84eb68493d82132e03b7e43ae0)）；[恒生电子AI应用开发（杭州）一面面经](https://www.nowcoder.com/feed/main/detail/f674f0f958c644629f024f95c7c104b6)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)
+> 来源：京东后端开发一面，2026 年 8 月 20 日；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；本轮追问：Redis 宕机会丢失状态，这个弊端怎么处理？（[淘天AI应用开发二面](https://www.nowcoder.com/feed/main/detail/d5d1f688dae5496abbce783aa28d6731)）；本轮追问：Redis 断电了、数据丢了怎么办？（[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)）；本轮追问：Redis宕机如何恢复？（[九方智投 一面凉经](https://www.nowcoder.com/feed/main/detail/92efed84eb68493d82132e03b7e43ae0)）；[恒生电子AI应用开发（杭州）一面面经](https://www.nowcoder.com/feed/main/detail/f674f0f958c644629f024f95c7c104b6)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[万兴科技多模态 AI 应用开发实习面试](https://www.nowcoder.com/feed/main/detail/8740a3d8bf8644b7991b87dd7035e23f)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 RDB 在指定时机生成数据快照，文件紧凑、恢复快，适合备份和全量恢复，但可能丢失最近一次快照后的写入；生成快照通常依赖 fork 与 Copy-on-Write，大内存和高写入下要关注 fork 延迟与额外内存。AOF 追加写命令并按 `appendfsync` 策略刷盘，数据丢失窗口更小，但文件和恢复成本通常更高，并需要后台重写压缩历史。
 
@@ -1742,6 +1774,9 @@ RDB 在指定时机生成数据快照，文件紧凑、恢复快，适合备份�
 
 
 Redis 应定位为缓存还是事实源：关键状态需落在数据库或消息日志，Redis 仅作加速，并通过主从、哨兵或集群故障转移降低宕机影响。断电后按 RPO 从 AOF、RDB 或异地备份恢复，必要时从业务库重建，并校验校验和、时间点与数据一致性；恢复写入要保证幂等。
+
+**追问补充**：只保留 AOF 时还要说明同步策略、重写峰值与冷启动重放耗时。用接近生产体量的备份做恢复演练，核对丢失窗口和恢复时间，不能把启用持久化等同于零丢失。见 [Redis 持久化说明](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)。
+
 ### 159. 网络安全中的四层与七层防御有什么区别？SQL 注入为什么属于应用层攻击？
 
 > 来源：影石 Java 后端二面，2026 年 8 月 11 日
@@ -2016,7 +2051,7 @@ IP 子网是三层地址与路由边界；VLAN 是二层广播域隔离。一个
 
 ### 184. SQLite 适合什么项目场景？什么时候应该换成客户端-服务器数据库？
 
-> 来源：[跨设备多 Agent 项目一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)
+> 来源：[跨设备多 Agent 项目一面](https://www.nowcoder.com/feed/main/detail/9b1329caf4b64389a0ab666585bda045)；[云豹智能技术面](https://www.nowcoder.com/discuss/953382799631777792)
 
 SQLite 适合移动/桌面应用、本地缓存、离线数据、边缘设备、测试和小型单机服务。WAL 可改善读写并发，但多实例写入、细粒度权限、跨机高可用、CDC 或复杂运维需求出现时，应考虑 PostgreSQL/MySQL 等服务端数据库。选型要基于写并发、故障域和一致性，而不是只看文件大小。
 
@@ -2128,9 +2163,11 @@ Python 是动态类型语言：变量在运行时绑定到对象，赋值时通�
 
 ### 199. 慢 SQL 如何定位瓶颈并进行优化？
 
-> 来源：[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)；[宏图智能一面](https://www.nowcoder.com/discuss/934206754898866176)；[满帮ai全栈](https://www.nowcoder.com/discuss/941738854376087552)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)
+> 来源：[字节 AI 全栈一面（飞书）](https://www.nowcoder.com/discuss/931555466247700480)；[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[(秋招) 9.16 字节中交广 - 交易与广告业务 - AI全栈开发工程师](https://www.nowcoder.com/discuss/932587389027962880)；[9.20 汇川技术 数字化全栈工程师 一面](https://www.nowcoder.com/feed/main/detail/28032c48a90c4f69827704deb3fae34c)；[宏图智能一面](https://www.nowcoder.com/discuss/934206754898866176)；[满帮ai全栈](https://www.nowcoder.com/discuss/941738854376087552)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[虾皮 SSC 研发实习一面](https://www.nowcoder.com/feed/main/detail/d36f2085c11d4a188fbff35bc89f48d0)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 先确认慢的是数据库执行还是网络、连接池或锁等待，并用慢查询日志、请求参数、耗时分布和链路追踪复现。对 SQL 查看执行计划，重点看扫描行数与实际返回量、索引命中、连接顺序、排序临时表、回表及锁等待；再结合表统计信息和数据分布判断原因。优化可能包括联合索引、改写不可索引条件、减少列和结果集、调整分页、拆分复杂查询或避免无效关联。修改前后用相同参数和数据对比执行计划、P95/P99、CPU、IO及锁指标，并验证写入一致性；不要只凭单次耗时或盲目加索引。
+
+**追问补充**：例如查某用户当天创建、按修改时间倒序的前 50 单。先按业务时区算好日界，将 `DATE(createtime)` 改成 `createtime >= :start AND createtime < :next_day`。索引 `(user_id, createtime)` 便于缩小候选范围，但跨多个创建时间时通常仍需按修改时间排序。另一条路径按 `(user_id, updatetime, id)` 倒序扫描并过滤创建时间，若当日订单稀疏可能扫描很多旧行。用相同的稳定排序条件比较实际扫描行数和耗时。参见 MySQL 的[范围优化](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)和[排序优化](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)。
 
 ### 200. 一致性哈希的原理、虚拟节点与应用场景是什么？
 
@@ -2146,7 +2183,7 @@ Python 是动态类型语言：变量在运行时绑定到对象，赋值时通�
 
 ### 202. Redis 分布式锁如何实现？有哪些安全性和可靠性问题？
 
-> 来源：[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；[浙江未讯科技](https://www.nowcoder.com/feed/main/detail/b6822699408a4ab1906c32a1e0fc7517)；本轮追问：分布式场景下，本地锁限制并发为什么会失效？ / 为什么永不过期的热点 key 方案相比分布式锁，有更低的一致性风险？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[记录最爽，不折腰的一次面试：小红书秋招一面](https://www.nowcoder.com/feed/main/detail/bebc8a5d22d141d09efc4e0a74031365)；[智加 自动驾驶软件工程师](https://www.nowcoder.com/feed/main/detail/26812880d26248e5a34b4358902509e8)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[小红书 PE 一面](https://www.nowcoder.com/feed/main/detail/37ca05e39cc14069bfd2dfc5365d6187)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)
+> 来源：[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；[浙江未讯科技](https://www.nowcoder.com/feed/main/detail/b6822699408a4ab1906c32a1e0fc7517)；本轮追问：分布式场景下，本地锁限制并发为什么会失效？ / 为什么永不过期的热点 key 方案相比分布式锁，有更低的一致性风险？（[恒生电子技术岗ai面](https://www.nowcoder.com/feed/main/detail/49a60657cf63400897542e731c3feae4)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[记录最爽，不折腰的一次面试：小红书秋招一面](https://www.nowcoder.com/feed/main/detail/bebc8a5d22d141d09efc4e0a74031365)；[智加 自动驾驶软件工程师](https://www.nowcoder.com/feed/main/detail/26812880d26248e5a34b4358902509e8)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[华鲲振宇 AI 开发一面](https://www.nowcoder.com/feed/main/detail/65a687060578410699b9c7bcd109a2e6)；[小红书 PE 一面](https://www.nowcoder.com/feed/main/detail/37ca05e39cc14069bfd2dfc5365d6187)；[阳光保险 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/600fa3f292654e02ab227d923206a158)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7)
 
 常见实现是给锁设置随机值，用 `SET key value NX PX ttl` 原子抢锁；释放时必须用 Lua 脚本校验 value 仍属于当前客户端后再删除，不能直接 `DEL`。续租要有看门狗和超时边界，业务还应具备幂等性。Redis 故障转移、网络分区或客户端暂停可能造成锁过期、重复执行和脑裂，因此不能把它当作绝对互斥保证；关键写入可配合 fencing token，在资源端拒绝旧令牌，并根据一致性要求评估单实例、哨兵或集群方案。
 
@@ -2180,7 +2217,7 @@ TCP 通过接收端通告窗口实现流量控制，发送端未确认的数据�
 
 ### 206. 分库分表的原理、路由策略与常见问题是什么？
 
-> 来源：[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[阿里云 ai应用开发 一面](https://www.nowcoder.com/feed/main/detail/7e27cf4dedb142d9b643471ba31276ed)
+> 来源：[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[阿里云 ai应用开发 一面](https://www.nowcoder.com/feed/main/detail/7e27cf4dedb142d9b643471ba31276ed)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 分库分表是按分片键把数据路由到不同数据库或物理表，分库解决容量、连接数和写入压力，分表解决单表过大及索引效率问题。路由可按用户、商品等业务键做哈希、范围或一致性哈希，但必须处理热点、扩容迁移和无分片键查询。跨分片事务、排序分页、聚合、唯一约束会变复杂，通常用本地事务加消息最终一致、汇总表或搜索系统承接。没有固定数据量阈值，应结合单表大小、QPS、增长速度和运维能力压测决定；设计时还要保证分片键稳定、ID全局唯一、写入幂等，并准备双写校验、校验和及回滚方案。
 
@@ -2264,13 +2301,13 @@ ThreadLocal 默认只在线程内可见。InheritableThreadLocal 在线程创建
 
 ### 215. MQ、线程池加 HTTP/RPC 等异步方案有什么区别？如何进行技术选型？
 
-> 来源：[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[数字政通 Agent 研发一面](https://www.nowcoder.com/feed/main/detail/8e7596549e1c4ff197f755284a30484e)
+> 来源：[携程 AI 应用开发一面（已oc）](https://www.nowcoder.com/feed/main/detail/2b1c35eace4a4bb3bd88ee669f163793)；[携程AI应用开发实习一面（OC）](https://www.nowcoder.com/discuss/933058120102739968)；[数字政通 Agent 研发一面](https://www.nowcoder.com/feed/main/detail/8e7596549e1c4ff197f755284a30484e)；[未注明公司教育 Agent 实习转正面试](https://www.nowcoder.com/feed/main/detail/0c1ce2157965452aa4298ed6e03b3197)
 
 子线程加 HTTP/RPC 适合服务内或服务间的低延迟一次调用：任务通常随进程生命周期管理，失败、重试、限流和结果回传由业务负责。MQ 通过 broker 持久化和缓冲消息，发送方与消费方解耦，适合削峰、跨服务异步和可重放处理，但会引入消息重复、延迟、顺序、积压及运维成本。选型先看是否允许丢失、延迟上限、流量突发、消费时长和故障隔离；必须设计幂等、超时、重试退避、死信、监控和容量压测。不要仅因“异步”就上 MQ，简单短任务可用线程池，跨进程且需可靠投递时再选 MQ。
 
 ### 216. MySQL 索引从逻辑角度有哪些类型？
 
-> 来源：[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)
+> 来源：[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 从逻辑用途看，MySQL 索引通常包括普通索引、唯一索引、主键索引、全文索引和空间索引；普通索引只用于加速检索，唯一索引额外约束非空值不重复，主键索引要求非空且唯一。一个索引还可以是单列或联合索引，这属于列组织形式，不是独立的逻辑类别。实际选型要结合查询条件、排序、唯一性约束和写入成本，不能只按索引数量判断性能。
 
@@ -2296,7 +2333,7 @@ ThreadLocal 默认只在线程内可见。InheritableThreadLocal 在线程创建
 
 ### 219. 服务部署上线后如何系统化排查问题？
 
-> 来源：[9.17 润科通用一面](https://www.nowcoder.com/feed/main/detail/f426a93495c34fd7a66a91d1e59bf2e7)；本轮追问：训练完成后是否做过模型部署和测试？遇到过哪些问题？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[多点数智 FDE AI 初面](https://www.nowcoder.com/feed/main/detail/4bb1b5e7da1643fcab1884f6abd7c056)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[快手 AI 全栈开发一面](https://www.nowcoder.com/discuss/942822898094428160)
+> 来源：[9.17 润科通用一面](https://www.nowcoder.com/feed/main/detail/f426a93495c34fd7a66a91d1e59bf2e7)；本轮追问：训练完成后是否做过模型部署和测试？遇到过哪些问题？（[9.22 阿里千问二面](https://www.nowcoder.com/feed/main/detail/5ff7b7fde8bc49eb960d5badde3ac623)）；[9.24 普通の快手一面（发券）](https://www.nowcoder.com/feed/main/detail/02dac811205448be9c3b0f146dd68f8b)；[多点数智 FDE AI 初面](https://www.nowcoder.com/feed/main/detail/4bb1b5e7da1643fcab1884f6abd7c056)；[科大讯飞 Harness 一面](https://www.nowcoder.com/feed/main/detail/b60a64c3934545c8aa7b7033ea9372a6)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[快手 AI 全栈开发一面](https://www.nowcoder.com/discuss/942822898094428160)；[人马文化实习一面](https://www.nowcoder.com/feed/main/detail/bf0ffd919e684f93aa736dc7bc7d6e31)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)
 
 先确认影响范围和现象，保留请求错误率、延迟、日志、链路追踪及主机资源等证据，再按时间线对比最近发布、配置、流量和依赖变化。通过健康检查、单接口复现、依赖连通性和数据库慢查询定位故障边界；优先止损，如回滚、摘流或降级，并保护数据避免重复写入。修复后做回归、并发和故障恢复验证，最后补充监控、告警、幂等与复盘项。
 
@@ -2307,8 +2344,7 @@ ThreadLocal 默认只在线程内可见。InheritableThreadLocal 在线程创建
 
 **追问补充**：配置问题应通过配置 diff、环境对照、回滚验证和最小复现与代码故障区分；代码定位按时间线、变更提交、日志链路和断点复现逐层缩小范围，AI只用于检索、聚类和提出假设，结论须由证据验证。中台化还应补充依赖隔离、限流熔断、降级、超时、重试和灰度回滚，并验证单点与恢复能力。
 
-
-
+**追问补充**：Java 进程突然退出时，先用退出原因、容器事件和系统记录区分主动退出、被系统终止与 JVM 崩溃。若有致命错误日志，核对出错线程、栈帧、运行时版本及本地库，参见 [Oracle 崩溃排查指南](https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshoot-system-crashes.html)。
 
 ### 220. 常见设计模式有哪些？分别解决什么问题？
 
@@ -2402,7 +2438,7 @@ Spring Bean 通常经历实例化、属性注入、Aware 回调、BeanPostProces
 
 ### 230. 高并发抢票系统如何设计？如何防止超卖并保证库存一致性？
 
-> 来源：[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[百度 一面](https://www.nowcoder.com/feed/main/detail/74481a7b176142a188400c93f598aea7)
+> 来源：[智谱ai native builder实习一面](https://www.nowcoder.com/discuss/929419257438302208)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[百度 Agent 一面](https://www.nowcoder.com/feed/main/detail/3903a12df0d342619ce1a550b7b65e1c)；[百度 一面](https://www.nowcoder.com/feed/main/detail/74481a7b176142a188400c93f598aea7)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
 
 先限流和排队，避免所有请求直接冲击库存服务；库存扣减必须由单一权威存储原子完成，例如数据库条件更新“库存大于 0”或具备原子扣减语义的缓存，并以订单库最终确认。扣减、下单、支付应拆分状态机，使用请求号和订单号幂等，超时关闭订单并回补库存。缓存只能做削峰或预扣，不能脱离持久化校验；还要处理重复请求、消息重试、服务宕机和缓存与数据库不一致。通过压测、并发竞态测试、库存对账和故障演练验证“不超卖、不少卖”及恢复能力。
 
@@ -2414,11 +2450,7 @@ Lua 脚本把“读取库存、判断大于零、扣减并记录结果”等步�
 
 **追问补充**：优惠券还要关注重复领取、限购和过期回补；超卖是有效订单或扣减超过可售库存。预热应从权威库校验库存及版本并核对结果。Lua 可把库存、限购、幂等检查与扣减放入一次[原子脚本执行](https://redis.io/docs/latest/develop/programmability/eval-intro/)；若使用 Redis Cluster，多 key 操作须满足[同一哈希槽限制](https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/#implemented-subset)。脚本仍不能替代订单库的持久确认、失败补偿和库存对账。
 
-
-
-
-
-
+**追问补充**：Redis 已预扣但 MySQL 没有确认时，先按订单号核对是否只是响应丢失。明确失败才按预扣流水幂等释放；结果未知就留在待对账状态，不能看到超时就直接加回库存。补偿与迟到的确认要竞争同一条状态记录。
 
 ### 231. Java 和 Go 在后端服务开发中的核心差异是什么？
 
@@ -2470,7 +2502,7 @@ flex: 1 是 flex-grow、flex-shrink、flex-basis 三个属性的简写，通常�
 
 ### 237. 限流、熔断、降级分别是什么？有什么区别？
 
-> 来源：[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)
+> 来源：[度小满一面](https://www.nowcoder.com/feed/main/detail/41baab8c631647568203ebfaf3898574)；[美团 一面](https://www.nowcoder.com/feed/main/detail/6c551a197dcc4a6e95f5f01c62680744)；[秋招 蚂蚁 AI 应用方向技术 面经](https://www.nowcoder.com/feed/main/detail/d9d6a1ea1adc41b4a44ca47b535e9994)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
 
 限流是在入口按用户、租户、接口或资源控制请求速率和并发，防止流量压垮系统；熔断是在依赖连续失败、超时或错误率过高时暂时停止调用，快速失败并定期探测恢复；降级是在资源不足或依赖不可用时关闭非核心功能、返回缓存或简化结果。三者关注点不同：限流控流量，熔断隔离故障，降级保核心体验。实现时要明确指标窗口、状态恢复、超时和舱壁隔离，并保证降级结果可识别、写操作幂等；否则可能丢数据、形成重试风暴或把故障隐藏。压测和故障演练应验证边界、恢复及告警。
 
@@ -2568,9 +2600,11 @@ CPU 利用率低不等于系统空闲，常见原因是线程在等待磁盘、�
 
 ### 248. Python async/await 的实现原理是什么？事件循环如何驱动协程？
 
-> 来源：[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[未注明公司 AI 工程技术面试](https://www.nowcoder.com/feed/main/detail/c66bd7dc631642758a84001b1343bcc0)
+> 来源：[阿里云一面](https://www.nowcoder.com/feed/main/detail/ceade00d742046d0bef6bee7fe7a7aad)；[未注明公司 AI 工程技术面试](https://www.nowcoder.com/feed/main/detail/c66bd7dc631642758a84001b1343bcc0)；[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
 
 `async def`调用后得到协程对象，真正执行由`Task`包装并交给事件循环。遇到`await`时，协程通过`__await__`让出控制权，事件循环保存其状态，等待IO、定时器或其他任务完成；条件满足后，再通过`send`把结果送回协程，异常或取消则通过`throw`注入。事件循环通常结合就绪队列和IO多路复用器反复调度，因此协程是协作式并发：协程不主动让出、执行同步阻塞调用或CPU密集计算，整个循环都会被卡住。生产中还需处理取消传播、超时、任务异常和资源清理，并用事件循环调试、超时日志及阻塞检测验证行为。
+
+**追问补充**：在 FastAPI 的异步路由里访问外部服务，优先使用异步客户端，并限制连接、超时和并发。只有阻塞接口时显式移到有界线程池，不要以为给同步调用套上异步函数就不会阻塞。见 [FastAPI 并发说明](https://fastapi.tiangolo.com/async/)。
 
 ### 249. Java 方法参数传递是值传递还是引用传递？对象参数的修改和重新赋值分别有什么效果？
 
@@ -2612,7 +2646,7 @@ Java 只有值传递。基本类型参数传入的是值的副本，方法内修
 
 ### 254. 点赞等互动数据应如何选择缓存、数据库与持久化策略？
 
-> 来源：[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)
+> 来源：[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
 
 点赞这类数据通常应以数据库持久化为准，缓存用于降低热点读取压力，而不是唯一事实来源。写入路径可先校验用户与目标对象，再通过唯一键约束或幂等接口保证同一用户只能点赞一次；高并发场景可采用消息队列异步落库，但要处理重复消费、乱序、积压和最终一致性。缓存更新可采用旁路缓存、失效后回源，或按业务容忍度使用计数器并定期与数据库校正。取消点赞、删除用户、数据库故障和缓存丢失都应有补偿策略；展示数字应明确是实时值还是近似值，并监控延迟、失败率和对账差异。
 
@@ -2646,7 +2680,7 @@ sleep 是线程的定时阻塞，通常不会释放已持有的锁；wait 用于
 
 ### 259. 如何设计本地缓存与分布式缓存组成的两级缓存，并评估命中率和一致性？
 
-> 来源：[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[小红书 PE 二面](https://www.nowcoder.com/feed/main/detail/af6e5670907b42d0b826864a516991da)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)
+> 来源：[9.14字节推荐架构一面](https://www.nowcoder.com/feed/main/detail/467d01beed8a40b89ac414b90fc7fb85)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce)；[小红书 PE 二面](https://www.nowcoder.com/feed/main/detail/af6e5670907b42d0b826864a516991da)；[字节跳动 AI 全栈面试](https://www.nowcoder.com/discuss/942897472391684096)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
 
 两级缓存通常是进程内 Guava 在前、Tair 等分布式缓存为后：先查本地，未命中再查 Tair，仍未命中才访问数据库，并回填两级。命中率不能直接给固定数字，应分别统计本地命中、分布式命中和最终回源率，按请求量加权，同时观察 P95 延迟、回源流量和热点分布。一致性可按业务容忍度选择 TTL、主动失效或版本号；更新时要防止本地旧值、缓存击穿、雪崩和穿透，必要时加随机过期、单飞/互斥、空值缓存，并保证回源与回填的超时、降级和幂等。
 
@@ -2714,9 +2748,11 @@ Fencing Token 不是重复加锁，而是由协调者为每次成功获取 Lease
 
 ### 269. ArrayList 和 LinkedList 的底层结构、复杂度与适用场景有什么区别？
 
-> 来源：[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)
+> 来源：[百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)
 
 ArrayList 基于可扩容数组，按下标访问平均 O(1)，尾部追加摊销 O(1)，中间插入或删除通常需搬移元素，约 O(n)。LinkedList 是双向链表，按下标查找为 O(n)，若已拿到节点或迭代器，局部插入删除可为 O(1)，但定位节点仍可能耗时。ArrayList 连续内存、缓存局部性好且额外开销小，通常是默认选择；LinkedList 只有在频繁的已定位节点操作、且确实需要链表语义时才适合，不能仅因“插入快”就选它。
+
+**追问补充**：先按语义选 [Java Collection](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html) 的子接口：需要位置和重复元素看 List，去重看 Set，按处理顺序取出看 Queue 或 Deque。键值映射用独立的 Map 接口，再按访问模式挑实现。
 
 ### 270. 渠道入口归因如何设计与实现？
 
@@ -2768,7 +2804,7 @@ is 判断两个对象是否为同一对象，即身份比较；== 调用对象�
 
 ### 278. 面向对象设计中的开闭原则是什么？如何通过抽象和扩展实现对修改关闭、对扩展开放？
 
-> 来源：[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)
+> 来源：[CVTE 一面](https://www.nowcoder.com/discuss/932319671578030080)；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152)
 
 开闭原则是对已有稳定代码尽量关闭修改、对新需求开放扩展，核心是把变化点隔离到抽象之后。可以定义接口、策略、模板方法或插件协议，让调用方依赖稳定抽象，新增实现通过注册或组合接入，而不是不断修改条件分支。它不是绝对禁止修改：需求变化或抽象设计错误时仍需重构。抽象过早会增加复杂度，因此应结合变化频率、测试覆盖和扩展成本判断；通过单元测试、契约测试和真实用例验证扩展不破坏既有行为。
 
@@ -2800,7 +2836,7 @@ is 判断两个对象是否为同一对象，即身份比较；== 调用对象�
 
 ### 282. 数据库表结构、表关系与索引应如何设计？
 
-> 来源：[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[宏图智能一面](https://www.nowcoder.com/discuss/934206754898866176)；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)
+> 来源：[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[宏图智能一面](https://www.nowcoder.com/discuss/934206754898866176)；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768)；[字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a)；[未注明名称的半导体公司 Agent 技术面](https://www.nowcoder.com/discuss/952128712667901952)
 
 先识别实体、主键、唯一性、关系基数和事务边界，例如用户—订单为一对多，订单—商品通过明细表达，并保存交易时的价格快照。字段类型、金额精度、空值和关联约束须明确；不要只画表而不列读写路径。根据过滤、连接、排序及数据分布设计索引，用执行计划和代表性负载验证。按 [MySQL 索引文档](https://dev.mysql.com/doc/refman/8.4/en/optimization-indexes.html)，索引也会增加写入维护和存储成本，因此不能给每列盲目建索引。
 
@@ -2838,7 +2874,7 @@ Nginx 可作为客户端与上游应用之间的反向代理，统一接入请�
 
 ### 286. Docker 的基本使用场景和常用命令有哪些？
 
-> 来源：[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)
+> 来源：[合肥某头部企业软件开发实习生面试问题汇总（时长1个小时）](https://www.nowcoder.com/feed/main/detail/d2c3a96201704d98b060db827c0ca808)；[腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c)
 
 Docker 常用于把应用与依赖打包成镜像，并以配置一致的容器运行；容器是隔离的进程，不等于拥有独立内核的虚拟机，见 [Docker 容器概念](https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/)。常见流程是 `docker build` 构建、`docker run` 启动、`docker ps` 看状态、`docker logs` 看日志、`docker exec` 诊断、`docker inspect` 核对配置、`docker stop` 停止；命令以 [CLI 文档](https://docs.docker.com/reference/cli/docker/)为准。端口映射、网络、卷、资源限制和非 root 身份要显式设计，凭证不能打进镜像；数据应放在持久化存储中。
 
@@ -2956,11 +2992,13 @@ Spring通常通过代理把带有@Transactional的方法拦截为事务边界：
 
 ### 300. 缺少历史数据时，如何建立系统性能基线、设计压测方案并制定验收标准？
 
-> 来源：[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[未注明公司 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e30ca62858b840ba8d825877611a9bba)
+> 来源：[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce)；[启元机器人 机器人软件平台开发](https://www.nowcoder.com/feed/main/detail/c01e635722d14d30b075667f721e56ff)；[字节一面和二面汇总面经](https://www.nowcoder.com/discuss/941992971027636224)；[未注明公司 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/e30ca62858b840ba8d825877611a9bba)；[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
 
 建议先用真实或代表性请求建立基线：记录吞吐、延迟分位数（如P50、P95、P99）、错误率、资源利用率、队列长度和依赖耗时，并固定数据规模、并发模型与环境。压测应包含预热、阶梯加压、稳定持续、峰值和故障场景，重复运行并保留版本与配置。验收标准要事先量化，例如目标吞吐下P99延迟、错误率和资源上限，同时明确降级、超时、重试放大和数据污染的失败边界。无历史数据时，阈值属于初始工程假设，应通过线上灰度和持续监控校准。
 
 **追问补充**：JMeter 中可用线程组模拟并发，配置线程数、启动梯度、循环次数和持续时间，并用参数化数据避免请求完全相同。让 AI 生成压测脚本或分析报告时，Prompt 要限定场景、指标和输出格式；通过人工复核、脚本回放、结果与监控数据交叉验证，不能直接采信模型结论。
+
+**追问补充**：P95 表示在选定窗口内约 95% 的观测值不超过该分位数，P99 更关注长尾。聚合多个实例时不能直接平均各实例的 P99，应合并原始样本或兼容的直方图；还要同时看超时和失败，避免慢请求被剔除后看似变快。
 
 ---
 
@@ -2990,7 +3028,7 @@ TCP 拥塞控制通过发送方的拥塞窗口 cwnd 限制在途数据，实际�
 
 ### 304. 什么是零拷贝？如何减少数据拷贝并提升 I/O 性能？
 
-> 来源：[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)
+> 来源：[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[滴滴一、二面](https://www.nowcoder.com/discuss/958066244794564608)
 
 零拷贝是尽量避免数据在内核态、用户态和网络缓冲区之间重复搬运，例如文件发送可使用 `sendfile`，让内核直接完成文件到 socket 的传输。具体路径仍受内核实现、网卡、TLS 加密和协议影响，并不等于完全不拷贝或不占 CPU。工程上应先用系统调用统计、CPU/吞吐/延迟压测验证收益，再结合大文件、加密、限速和异常重试评估；这是优化建议，不应脱离实际瓶颈盲目采用。[Linux sendfile 手册](https://man7.org/linux/man-pages/man2/sendfile.2.html)
 
@@ -3396,6 +3434,98 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 
 ---
 
+## 近期新增：2026-12-14 面经补充
+
+### 353. 布隆过滤器应该放在应用本地，还是放在共享缓存？
+
+> 来源：[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8)
+
+布隆过滤器用多个哈希位置表示一个元素；查询时任一位为零，说明它不在已加入的集合里，全部为一只能说明可能存在。容量与误判率的取舍可参考 [Redis 布隆过滤器](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)。它不保存业务对象，也不能替代数据库唯一性约束。
+
+本地过滤省一次网络请求，却要给每个实例分发更新。假设新商品已经入库，某个实例还在用昨天的快照，直接返回不存在就会误杀。可用版本化快照加增量事件，落后时放行到权威存储。共享过滤器更易统一，但要评估远程调用和故障时的回源压力。
+
+---
+
+### 354. Kafka 为什么能获得高吞吐？低延迟业务要牺牲什么？
+
+> 来源：[滴滴一、二面](https://www.nowcoder.com/discuss/958066244794564608)
+
+沿一条消息看：生产者将同分区记录攒成批，分摊网络和协议开销；分区内追加写，消费者按偏移量成批拉取，多个分区可以并行。热点数据可命中操作系统页缓存；适用的传输路径还能减少数据复制。参见 [Kafka 设计文档](https://kafka.apache.org/41/design/design/)。
+
+低流量时等批会增加首条消息的等待时间。固定消息大小、压缩、确认和副本条件，再分别改变批量、等待时间与分区数，观察端到端 P99、每秒字节数和消费积压。不能拿降低可靠性换来的吞吐当作等价优化。
+
+---
+
+### 355. 个人博客怎样设计读写、缓存、异步任务和部署？
+
+> 来源：[小红书社区工程 Agent 一面](https://www.nowcoder.com/feed/main/detail/ffa23b02ce2048c4a8db2cb2e3fd28ce)
+
+公开阅读和后台编辑走不同路径。正文与发布版本持久化，草稿按权限读取且不进公共缓存；发布事务同时记录待处理事件。详情页按文章和版本缓存，列表单独失效。删除、撤稿也必须使旧入口失效。
+
+渲染、缩略图和搜索更新可以异步，以文章 ID 和版本去重。若旧任务晚到，先检查当前发布版本再切换指针。小流量先用单体、托管数据库和静态文件分发，做好备份恢复；按实测热点决定是否增加独立缓存和队列。
+
+---
+
+### 356. 分布式系统怎样按业务约束选择一致性方案？
+
+> 来源：[科大讯飞二面](https://www.nowcoder.com/feed/main/detail/f42d0f8b3a264cb98bd07e55dc1a9e78)
+
+先写出不能被破坏的条件。例如同一张票只能售出一次，而销量看板可以延迟。前者把修改收敛到一个权威写入点，用条件更新、唯一约束或事务裁决，网络分区时宁可返回待确认，也不能让两边都承诺成功。
+
+对派生视图可以在本地事务中记录待发事件，消费者按业务键和版本幂等更新。监控积压、重试、对账差额和最长陈旧时间。跨服务流程还要为部分成功定义补偿和人工处理入口，不能把消息送达当成业务已经一致。
+
+---
+
+### 357. Java 的 BufferedReader 和 Scanner 有什么区别？
+
+> 来源：[启云方 AI 应用工程师二面](https://www.nowcoder.com/feed/main/detail/a46abe372e4445bc8c16c3b6def34e56)
+
+[BufferedReader](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html)缓冲字符并支持按行读取，数字和分隔符由调用方解析；[Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html)按分隔模式切词，并提供数字等类型转换。固定格式的大输入通常先试缓冲按行读取，小规模交互输入可以优先考虑可读性。
+
+例如读完一个整数立刻读下一行，下一次读取可能只拿到当前行的剩余部分，结果是空串。先确定协议是按行还是按词，明确空行、文件末尾和非法字段怎么处理，再用同一份数据测解析耗时。
+
+---
+
+### 358. 怎么判断一道题能不能用贪心算法？
+
+> 来源：[启云方 AI 应用工程师二面](https://www.nowcoder.com/feed/main/detail/a46abe372e4445bc8c16c3b6def34e56)
+
+先说清每一步选什么，再证明至少存在一个最优解可以采用这一步，且剩余问题仍能按同样规则处理。比如选最多互不重叠的区间，取最早结束的区间，可以替换最优解第一个区间而不挤掉后续选择。
+
+改成最大总收益就不同了：两个连续短区间各值 1，一个覆盖两者的长区间值 10，最早结束策略只得到 2。先用小规模穷举找反例；找不到反例也不能代替交换论证或其他正确性证明。
+
+---
+
+### 359. 多人共用开发分支，怎样只发布已验收的功能，并让各分支重新对齐？
+
+> 来源：[绿盟 AI 研发一、二面](https://www.nowcoder.com/feed/main/detail/02005c06ed934bd293e40eda31517b4b)
+
+从线上已验证的基线切发布分支，列清已验收功能依赖的代码、配置和数据库迁移。提交独立时可用 [Git cherry-pick](https://git-scm.com/docs/git-cherry-pick)引入指定变更；若多个功能共享同一接口改动，不能只挑一个提交就假定依赖完整。
+
+在最终组合上重跑构建、契约和回归测试，给制品标记版本并小流量发布。若使用功能开关，还要验证关闭路径不会提前写数据。发布后的修复合回主干和开发分支，其他分支再同步基线；不通过重写共享历史移除别人的工作。
+
+---
+
+### 360. 传输隐私数据时，对称加密和非对称密码各承担什么职责？
+
+> 来源：[数字政通 Agent 研发二面](https://www.nowcoder.com/feed/main/detail/87ccbe8787ba4656ab3a61b2509e2b73)
+
+对称加密使用共享秘密，适合批量保护数据；公钥密码可用于签名、认证和密钥协商。以基于证书的 [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html) 握手为例，客户端验证服务端身份，双方从协商结果派生流量密钥，应用记录使用认证加密保护。不要把签名说成用私钥加密整份业务数据。
+
+先确认哪些字段确实必须传，接收方是否有权查看，以及网关终止加密后再到下游的链路是否受保护。链路加密不能防止明文被写入日志或被越权查询，仍需限制访问、脱敏和设置保留期限。
+
+---
+
+### 361. 多相机用 NTP 还是 PTP？不接外部标准时钟还能同步吗？
+
+> 来源：[联芸科技二面](https://www.nowcoder.com/feed/main/detail/28c529a309df4662afd07393dc13aa3a)
+
+[NTP](https://www.rfc-editor.org/rfc/rfc5905.html)用往返时间戳估计偏移与延迟；PTP 通过主从时钟交换同步与路径延迟信息，[LinuxPTP](https://www.linuxptp.org/documentation/ptp4l/) 支持硬件和软件时间戳。实际误差取决于时间戳位置、链路不对称、交换设备和负载，不能只按协议名承诺精度。
+
+边缘设备可作为局域网共同时间基准，让相机彼此对齐，但整个系统仍可能相对 UTC 漂移。需要曝光同步可考虑共同硬件触发，需要绝对时间可引入外部授时。用同时可见的事件校验实际帧偏差，并测断开主钟后的漂移和重新锁定时间。
+
+---
+
 ## 算法与手撕题单
 
 以下题目来自本篇归档的面经来源，单独列出，不计入正文技术题数量。跨半年出现的同一题保留完整来源，按已标注的最早月份归档。
@@ -3403,28 +3533,28 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 | 题目 | 来源 |
 |------|------|
 | 最大子数组和 | 拼多多提前批一面，7 月 30 日；[字节数据平台 Agent 一面](https://www.nowcoder.com/feed/main/detail/f5f840632a19417b91b8987762427a6a)；[敦煌网推荐算法](https://www.nowcoder.com/feed/main/detail/915613d6a3274e87b815a85ca8002a45) |
-| 二叉树前序遍历、层序遍历 | 知乎后端一面，8 月 4 日；小红书数据库智能化一面，8 月 10 日；视频 b 二面；[阿里实习 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/31edaaa47197404a8647601612312786)；[百度大模型研发一面](https://www.nowcoder.com/discuss/921590204903723008)；[奇怪の字节二面面经（大概率凉经）](https://www.nowcoder.com/feed/main/detail/bcf0b8497fcb4982b2292cafbcb08d69)；[字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495) |
+| 二叉树前序遍历、层序遍历 | 知乎后端一面，8 月 4 日；小红书数据库智能化一面，8 月 10 日；视频 b 二面；[阿里实习 AI Infra 面经](https://www.nowcoder.com/feed/main/detail/31edaaa47197404a8647601612312786)；[百度大模型研发一面](https://www.nowcoder.com/discuss/921590204903723008)；[奇怪の字节二面面经（大概率凉经）](https://www.nowcoder.com/feed/main/detail/bcf0b8497fcb4982b2292cafbcb08d69)；[字节 AI Agent 开发一面](https://www.nowcoder.com/feed/main/detail/9cd459d87a754e07a490ba7f1c03b495)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8) |
 | 两两交换链表节点 | 拼多多服务端三面，8 月 4 日；百度内容营销与广告一面，8 月 12 日 |
 | 奇偶链表 | 字节后端社招一面，8 月 6 日 |
 | 最长有效括号 | 字节后端社招二面，8 月 6 日；[虾皮 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/62b9123e4b7f497285e7d6f68844cdd6)；[百度 Coding Agent 三面](https://www.nowcoder.com/feed/main/detail/b9521e2b51e04afeac0a3a32e13f4da9)；[美团 Agent 一面](https://www.nowcoder.com/feed/main/detail/58159306df52463ab75d72daa80d66df) |
 | 数组第 K 大元素 / 中位数等顺序统计量 | 字节后端社招三面，8 月 6 日；[快手 AI 全栈一面](https://www.nowcoder.com/discuss/921807075905130496)；[淘宝闪购 AI 应用研发二面](https://www.nowcoder.com/feed/main/detail/09ec7c36a2774223a93044a02b2c3ec0)（超大数组中位数追问，原帖未给内存/外存约束）；[9.18 虾皮shopee chatbot研发实习一面凉经](https://www.nowcoder.com/feed/main/detail/9f02a7f8009d4aca9fc730a18b9f96cc)；[字节多模态大模型面经一面](https://www.nowcoder.com/discuss/932594519835443200)；[虾皮秋招 研发工程师](https://www.nowcoder.com/feed/main/detail/dcb2bf1c6b7c4b6a9f4c095ba9329bce) |
 | 删除重复字符并保持字典序最小 | 字节 Agent 开发一面，8 月 9 日 |
-| 有效括号字符串、最长递增子序列 | 小红书数据库智能化面经，8 月 10 日；[小红书/百度 Agent 开发实习一面](https://www.nowcoder.com/feed/main/detail/e319aadc79a9479397a6661a7f5ca088)；[阿里云 SOC Agent Infra 一面（LIS）](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d) |
+| 有效括号字符串、最长递增子序列 | 小红书数据库智能化面经，8 月 10 日；[小红书/百度 Agent 开发实习一面](https://www.nowcoder.com/feed/main/detail/e319aadc79a9479397a6661a7f5ca088)；[阿里云 SOC Agent Infra 一面（LIS）](https://www.nowcoder.com/feed/main/detail/1bde9ba913d74ca6847962f679865f7e)；[字节剪映AI应用开发一面](https://www.nowcoder.com/feed/main/detail/7211e82c75284d23a89b569cd9dc289d)；[华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152) |
 | SQL：查询平均工资最高部门的管理者 | 快手测开一面，8 月 12 日 |
 | 最多 K 个重复元素的最长子数组（LC 2958） | 阿里云 AI 全栈开发一面 |
 | 限制最大并发数为 3，批量调用外部接口 | 快手 Agent 开发一面 |
 | 将扁平 List 转换为树形 JSON | 字节跳动 AI Agent 开发一面 |
 | 合并两个有序数组 | 影石创新 AI Agent 一面；[多益三面](https://www.nowcoder.com/discuss/922801355649974272) |
-| LRU Cache | 懂车帝 Agent 开发一面；[阶跃星辰 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)；[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)；[虾皮一面](https://www.nowcoder.com/feed/main/detail/e133c2610bde4adc812bba66c62e1641)；[算能科技 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/f832cb9f9c494fbfad7e492bada7ec19)；[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[脑利一面](https://www.nowcoder.com/feed/main/detail/4002450a24194b4eaa759a2450cab7f5)；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954) |
+| LRU Cache | 懂车帝 Agent 开发一面；[阶跃星辰 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)；[快手 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/eccb5cafdfce452c8d56374ef070685d)；[虾皮一面](https://www.nowcoder.com/feed/main/detail/e133c2610bde4adc812bba66c62e1641)；[算能科技 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/f832cb9f9c494fbfad7e492bada7ec19)；[字节跳动 AI Agent研发工程师｜AI算力基础设施 27秋招面经](https://www.nowcoder.com/discuss/930155293864914944)；[脑利一面](https://www.nowcoder.com/feed/main/detail/4002450a24194b4eaa759a2450cab7f5)；[拼多多AI Agent一面，双机位，全程严肃](https://www.nowcoder.com/feed/main/detail/3cb8b70b192f4051b3c19ace4dda1beb)；[cvte应用软件开发一面](https://www.nowcoder.com/feed/main/detail/c2155d2308de452c8a6e3cf2bbb482f3)；[字节业务中台AI全栈面经——日常实习](https://www.nowcoder.com/feed/main/detail/6ac5ba31705a4b64a407b087f39d5447)；[字节跳动火山引擎agent开发秋招一面](https://www.nowcoder.com/feed/main/detail/3ae147c4caaf40b580071ef9da71da2e)；[秋招-字节跳动-抖音电商-Agent开发一/二/三面](https://www.nowcoder.com/discuss/937314680270311424)；[字节跳动 - Agent 研发 - 一面](https://www.nowcoder.com/feed/main/detail/0b91e9f5fbba4af4865c6fadc9a790e8)；[小米 技术一面](https://www.nowcoder.com/feed/main/detail/0ab2c08a8f934009b7ff0a958eea0954)；[未注明公司 RAG 校招面试官记录](https://www.nowcoder.com/discuss/959131488123994112) |
 | 二叉树锯齿形层序遍历 | 字节跳动 AI Agent 开发一面；[字节AI全栈二面](https://www.nowcoder.com/discuss/938145178114592768) |
 | 手写多头注意力（MHA） | 小鹏 VLA 大模型算法工程师一面；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[9.14日美团多模态生成大模型二面](https://www.nowcoder.com/discuss/930520072370606080)；[淘天集团 Agent算法 一面](https://www.nowcoder.com/discuss/931957859154132992) |
 | 顺时针旋转矩阵 90° / 旋转图像 | 小鹏 VLA 大模型算法工程师一面；[蔚来 AI Infra 一面（Python）](https://www.nowcoder.com/feed/main/detail/7cb7ccbb4a3145cf99dbb05aff767299)；[字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)；[小红书多模态秋招二面](https://www.nowcoder.com/discuss/930755993066041344)；[南方基金 AI应用大模型方向 笔面试梳理](https://www.nowcoder.com/feed/main/detail/0d707380326e4d8cbd3fa310c3f6f441) |
 | 查找会议静默区间及多人重叠区间 | 字节跳动 AI Agent 一面 |
 | 判断链表是否有环 | 视频 b 二面；[字节 AI Agent全栈开发 面经](https://www.nowcoder.com/feed/main/detail/88e22e99028942bcbac1ed57395f2e60) |
 | 实现平方根函数 | 文库相关岗位一面；[9.15 小红书 AI应用研发 一面](https://www.nowcoder.com/discuss/929475914579136512)；[滴滴一些面经合集（算法）](https://www.nowcoder.com/feed/main/detail/37cae17c5f2a49ee81375721f53bbf9b)；[传感器融合算法面试记录](https://www.nowcoder.com/feed/main/detail/3260e4c62b3c46fb89896f0371856f1d) |
-| 岛屿数量（LC 200） | [蔚来 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/74ccddd071f448809b56710c9f4e8730) |
+| 岛屿数量（LC 200） | [蔚来 AI Infra 二面](https://www.nowcoder.com/feed/main/detail/74ccddd071f448809b56710c9f4e8730)；[华为 AI 应用二面](https://www.nowcoder.com/feed/main/detail/7b44dd2283784075b0c060119de05805) |
 | 按层交替方向旋转矩阵外圈一格 | [多公司 Infra 面经](https://www.nowcoder.com/feed/main/detail/2f0bb2d59bda4642a4ddab56ec1f210f) |
-| 反转单链表 / 反转链表 II（LC 206/92） | [多公司 Infra 面经（LC 92）](https://www.nowcoder.com/feed/main/detail/2f0bb2d59bda4642a4ddab56ec1f210f)；[快手 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/631e9b79e433415ca3dea24642f94b4c)；[虾皮 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/79fe3fc8f8cb4c4d9beca478f4279e3a)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36) |
+| 反转单链表 / 反转链表 II（LC 206/92） | [多公司 Infra 面经（LC 92）](https://www.nowcoder.com/feed/main/detail/2f0bb2d59bda4642a4ddab56ec1f210f)；[快手 AI 应用开发一面](https://www.nowcoder.com/feed/main/detail/631e9b79e433415ca3dea24642f94b4c)；[虾皮 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/79fe3fc8f8cb4c4d9beca478f4279e3a)；[秋招第二挂 小红书](https://www.nowcoder.com/feed/main/detail/90c05c87e0414708976ab28b20a51d36)；[快手直播推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/6c4d7f109682426cb0372c6de154bf0c) |
 | 区间排序：合并区间（LC 56）/最多不重叠区间 | [阶跃星辰 AI Infra 实习面经（区间调度）](https://www.nowcoder.com/feed/main/detail/320def38cd484da3bb26b01932996ef2)；[快手大模型应用算法一面（合并区间）](https://www.nowcoder.com/feed/main/detail/026cc0d9002949dbbfd4570575039f9f)；[美团ai全栈一面](https://www.nowcoder.com/feed/main/detail/a5b8c6571f94441a8af10cd6af07ac3a)；[美团 正式批 二面 自动驾驶算法工程师](https://www.nowcoder.com/feed/main/detail/e8d80550c54142998826415f0de258a0)；[10.14 字节跳动 AI全栈开发实习一面](https://www.nowcoder.com/feed/main/detail/27b05099955e43d5a6a66013a2dea2c6)；[文远知行 算法工程二面](https://www.nowcoder.com/discuss/947525472466825216) |
 | K 个一组翻转链表（LC 25） | [美团北斗 AI Infra 校招面经](https://www.nowcoder.com/feed/main/detail/841452f926a140babb84585de97c04aa)；[阿里云 Agent开发 一二面](https://www.nowcoder.com/feed/main/detail/fee780e1140147fbbad0f23a74e265c6)；[小红书 PE 一面](https://www.nowcoder.com/feed/main/detail/37ca05e39cc14069bfd2dfc5365d6187) |
 | Pow(x, n)，计算数值的整数次方（LC 50） | [字节 AI Infra 实习面经](https://www.nowcoder.com/feed/main/detail/b99b6a7c7ff54453a2451d43488ade5a) |
@@ -3440,7 +3570,7 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 | 最近 T 秒访问日志：按用户最后访问时间降序返回 | [百度 Coding Agent 一面](https://www.nowcoder.com/feed/main/detail/b9521e2b51e04afeac0a3a32e13f4da9) |
 | 统计包含数组全部不同值的连续子数组数量 | [拼多多大模型算法一面](https://www.nowcoder.com/discuss/922592377364041728) |
 | 递归合并嵌套 JSON（dict/list/数值/字符串/布尔规则，且不修改输入） | [字节 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/d2cf5165d1184b59879eff5793b7b453)；[字节 AI Agent 开发 一面（抖音电商 · 一面掉池子里面了）](https://www.nowcoder.com/discuss/932407145864130560) |
-| 最长回文子串（LC 5） | [字节数据平台 Agent 一面](https://www.nowcoder.com/feed/main/detail/f5f840632a19417b91b8987762427a6a)；[百度 AI 测开一面](https://www.nowcoder.com/feed/main/detail/cd8e446a6ec14edfa53cf4c7b6864c4d)；[字节 AI Agent 研发一面](https://www.nowcoder.com/feed/main/detail/2ba7e96d48634777990b28c2cb322f40)；[小红书 Agent 平台研发一面](https://www.nowcoder.com/discuss/931189826643066880)；[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；[字节跳动火山引擎agent开发秋招二面](https://www.nowcoder.com/feed/main/detail/329a57a7469045058209b214e387e32c)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[字节中国交易与广告AI全栈实习 一面](https://www.nowcoder.com/feed/main/detail/c1afa60c2b9e4b25a39e27c31fed3d8c) |
+| 最长回文子串（LC 5） | [字节数据平台 Agent 一面](https://www.nowcoder.com/feed/main/detail/f5f840632a19417b91b8987762427a6a)；[百度 AI 测开一面](https://www.nowcoder.com/feed/main/detail/cd8e446a6ec14edfa53cf4c7b6864c4d)；[字节 AI Agent 研发一面](https://www.nowcoder.com/feed/main/detail/2ba7e96d48634777990b28c2cb322f40)；[小红书 Agent 平台研发一面](https://www.nowcoder.com/discuss/931189826643066880)；[字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696)；[字节跳动火山引擎agent开发秋招二面](https://www.nowcoder.com/feed/main/detail/329a57a7469045058209b214e387e32c)；[得物 推荐算法实习一面](https://www.nowcoder.com/feed/main/detail/a5a5c4100c4b42b1898c6284ab544f56)；[字节中国交易与广告AI全栈实习 一面](https://www.nowcoder.com/feed/main/detail/c1afa60c2b9e4b25a39e27c31fed3d8c)；[小红书社区互动 PE 全栈实习面试](https://www.nowcoder.com/feed/main/detail/e487c15772684c56b2debec8cd2f33c8) |
 | 最长公共前缀 | [元石科技后端/Agent 一面](https://www.nowcoder.com/discuss/921742843704549376)；[美团agent一面](https://www.nowcoder.com/feed/main/detail/554bdcc695ae42f8b0d78e3c44dd17d5) |
 | 大数乘法 | [腾讯 WXG 微信读书一面](https://www.nowcoder.com/feed/main/detail/3ffc762437274543b6a8f5e2ea6fb535)；[拼多多 AI Infra 一面](https://www.nowcoder.com/feed/main/detail/8566c06947a0424396d9ee48e71f10b5)；[曦望 AI Platform 二面](https://www.nowcoder.com/feed/main/detail/b46f3f7761a04a3ea9070c60116f75db) |
 | URL 查询参数解析为 Map | [大方云图研发实习一面](https://www.nowcoder.com/feed/main/detail/a9a40feb4e1e4d0ca7c3f8c3ba67d487) |
@@ -3486,11 +3616,11 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 | 买卖股票的最佳时机：最多两次交易 | [字节agent一面凉经](https://www.nowcoder.com/feed/main/detail/e0790151fa6a4f619654531a840080c6) |
 | 买卖股票的最佳时机 IV：最多进行 k 次交易 | [字节agent一面凉经](https://www.nowcoder.com/feed/main/detail/e0790151fa6a4f619654531a840080c6) |
 | 用给定数字组成小于 num 的最大数字 | [字节广告团队agent面经（一二面）](https://www.nowcoder.com/discuss/930870582843805696) |
-| 全排列 | [蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)；[HW技术一面（10.13）](https://www.nowcoder.com/feed/main/detail/978bed84f8f74b31b7f3798a71f67f5a) |
+| 全排列 | [蔚来——大模型算法岗（智能座舱/自动驾驶）实习一面](https://www.nowcoder.com/discuss/930755708008558592)；[HW技术一面（10.13）](https://www.nowcoder.com/feed/main/detail/978bed84f8f74b31b7f3798a71f67f5a)；[多益 AI 应用开发工程师一面](https://www.nowcoder.com/discuss/954797826817458176) |
 | 快速排序 | [9.18 虾皮shopee chatbot研发实习一面凉经](https://www.nowcoder.com/feed/main/detail/9f02a7f8009d4aca9fc730a18b9f96cc)；[网易互娱｜AI应用开发实习一面](https://www.nowcoder.com/feed/main/detail/2d982457b8b94da09fab383e275de93d) |
 | 判断二叉树是否为另一棵二叉树的子结构 | [字节 Agent 秋招一面](https://www.nowcoder.com/discuss/929731481189044224)；[字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711) |
 
-| 滑动窗口最大值 | [百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc) |
+| 滑动窗口最大值 | [百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c) |
 | 和为 K 的连续子数组数量 | [百度 AIGC 多模态智能体算法工程师二面](https://www.nowcoder.com/feed/main/detail/2d033fd6daa04e2aaad2282b75531bbc)；[小红书 Product Engineer（AI与全栈方向）-社区工程 一面面经](https://www.nowcoder.com/feed/main/detail/70ad5ead2f784676b0b399eab877d3d4)；[10.12字节推荐算法实习](https://www.nowcoder.com/feed/main/detail/b1c21204dc174dab82206bb3a2f94902)；[华为 后训练与强化学习实习一面](https://www.nowcoder.com/feed/main/detail/bd8dc3f838c541bfbf8c5689f2fc2bac) |
 | 最大乘积子数组（O(1)额外空间） | [百度 AIGC 多模态智能体算法工程师一面](https://www.nowcoder.com/feed/main/detail/5b720bd1dbb3489986697d6bcd0747f3) |
 | 网格不同路径 | [小红书广告交易算法日常实习面经](https://www.nowcoder.com/feed/main/detail/e91bea35822a44cda5192ea9c5efea0d) |
@@ -3520,7 +3650,7 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 | 拼接形成最大数 | [字节Agent全三轮面经](https://www.nowcoder.com/feed/main/detail/b4fb3bee56134c3d9bcde6a3166a1711) |
 | 带步数限制的爬楼梯方案数 | [小红书产品工程师agent开发一面](https://www.nowcoder.com/feed/main/detail/f0950469136e47b0828373cfeefd82ce) |
 | 按用户透视科目分数并填充缺失值 | [快手ai全栈一面](https://www.nowcoder.com/discuss/939918937486016512) |
-| 接雨水 | [字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[小红书 PE 二面](https://www.nowcoder.com/feed/main/detail/af6e5670907b42d0b826864a516991da)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94) |
+| 接雨水 | [字节AI Agent开发工程师（质量方向）TikTok Shop一面](https://www.nowcoder.com/feed/main/detail/57326acc86fb4f72a21d09e1410e5121)；[小红书 PE 二面](https://www.nowcoder.com/feed/main/detail/af6e5670907b42d0b826864a516991da)；[10.28字节搜索大模型一面凉经](https://www.nowcoder.com/feed/main/detail/f3991feac126477cb244984b8ea09d94)；[字节跳动 Agent 开发一面](https://www.nowcoder.com/feed/main/detail/969f6111a30e477ca30e1823b1a399e7) |
 | 解数独 | [华为2027应届生秋招｜10.20 AI模型工程师](https://www.nowcoder.com/feed/main/detail/65b5b2830923462b8ae291bab665881c) |
 | 最大正方形（LC 221） | [10.12字节推荐算法实习](https://www.nowcoder.com/feed/main/detail/b1c21204dc174dab82206bb3a2f94902) |
 | 八皇后问题 | [小红书ai agent一面](https://www.nowcoder.com/discuss/940294942633504768) |
@@ -3538,3 +3668,12 @@ Operator 是把领域运维知识编码进 Kubernetes 控制器：先定义 CRD 
 | 判断三点方向的顺时针或逆时针性 | [白犀牛 自动驾驶实习一、二面](https://www.nowcoder.com/discuss/946486023712780288) |
 | 生成不超过 N 的孪生质数对 | [腾讯 WXG 推理技术面试](https://www.nowcoder.com/feed/main/detail/f80f421b5bcf4dc08cc51e99f129c3ce) |
 | 反转字符串中的单词顺序 | [字节跳动技术二面](https://www.nowcoder.com/feed/main/detail/8d026c8fcd6f46e887f846231eb5b80a) |
+| 矩阵转置 | [百奥算法实习面试](https://www.nowcoder.com/feed/main/detail/82830f3058fb41719350ac0b163f5a95) |
+| 数组去重 | [滴滴一、二面](https://www.nowcoder.com/discuss/958066244794564608) |
+| 求每个滑动窗口的第二大值（先确认相同值是否重复计入） | [腾讯 WXG Agent 开发一面](https://www.nowcoder.com/feed/main/detail/41d30b472f9047d19092caafc3016e3c) |
+| 年会抽奖程序：载入员工、配置奖品与抽奖概率 | [快手 AI 应用开发一至三面](https://www.nowcoder.com/discuss/955480505846091776) |
+| 打家劫舍：分析时间复杂度 | [百度推荐算法日常实习面试](https://www.nowcoder.com/discuss/953259010898079744) |
+| K-Median 聚类的核心算法 | [华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e) |
+| 含重复元素的全排列去重（LC 47） | [华为校招技术面](https://www.nowcoder.com/discuss/952889528929329152) |
+| 表达式求值：四则运算、括号及一元负号 | [字节跳动 AI 研发实习一面](https://www.nowcoder.com/feed/main/detail/a8765949894b4458a060af5ea5663b89) |
+| 单词搜索（LC 79，DFS） | [百度大模型算法二面](https://www.nowcoder.com/discuss/952267085965533184) |

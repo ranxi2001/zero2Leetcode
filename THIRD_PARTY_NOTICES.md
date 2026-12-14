@@ -223,3 +223,31 @@ The 2026-11-07 to 2026-11-15 interview update uses these primary references for 
 - [RabbitMQ Publisher Confirms](https://www.rabbitmq.com/docs/publishers)
 
 Interview links establish question provenance. Official references support specific technical mechanisms; deployment, evaluation and failure-handling recommendations are engineering analysis. No upstream article, figure or dataset is reproduced.
+
+## Interview Answer References (2026-12-14)
+
+The following primary sources support the technical explanations in this update. Interview links in the articles document question provenance. Examples and design tradeoffs are independently written.
+
+- [Clang](https://clang.llvm.org/docs/CommandGuide/clang.html)
+- [MySQL 索引比较](https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html)
+- [InnoDB Buffer Pool](https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html)
+- [排序优化](https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html)
+- [范围优化](https://dev.mysql.com/doc/refman/8.4/en/range-optimization.html)
+- [BufferedReader](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/BufferedReader.html)
+- [Java Collection](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html)
+- [Scanner](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Scanner.html)
+- [HotSpot 实现说明](https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html)
+- [Oracle 崩溃排查指南](https://docs.oracle.com/en/java/javase/25/troubleshoot/troubleshoot-system-crashes.html)
+- [虚拟机规范](https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html#jvms-2.5)
+- [Spring 代理](https://docs.spring.io/spring-framework/reference/core/aop/proxying.html)
+- [FastAPI 并发说明](https://fastapi.tiangolo.com/async/)
+- [GCC 驱动选项](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html)
+- [Git cherry-pick](https://git-scm.com/docs/git-cherry-pick)
+- [Effective Go](https://go.dev/doc/effective_go#goroutines)
+- [Kafka 设计文档](https://kafka.apache.org/41/design/design/)
+- [Redis 布隆过滤器](https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/)
+- [Redis 有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)
+- [Redis 持久化说明](https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/)
+- [LinuxPTP](https://www.linuxptp.org/documentation/ptp4l/)
+- [NTP](https://www.rfc-editor.org/rfc/rfc5905.html)
+- [TLS 1.3](https://www.rfc-editor.org/rfc/rfc8446.html)

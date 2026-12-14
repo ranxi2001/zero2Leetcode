@@ -1279,7 +1279,7 @@ Gateway 收到客户端断连或取消后，应沿调用链取消 HTTP/gRPC 请�
 
 | 题目 | 来源 |
 |------|------|
-| 无重复字符的最长子串（LC 3；含“最长无重复元素子数组”同义表述） | 百度秋招后端一面，7 月 30 日；百度 AI Infra 一面；百度 AI Infra 提前批一面，4 月 13 日；[腾讯 CDG AI Infra 框架侧一面](https://www.nowcoder.com/feed/main/detail/6bbfaca62dc64d45851f3ea6c48ff168)；[BIGO 音频算法工程师一面](https://www.nowcoder.com/discuss/924359576990781440)；[字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95) |
+| 无重复字符的最长子串（LC 3；含“最长无重复元素子数组”同义表述） | 百度秋招后端一面，7 月 30 日；百度 AI Infra 一面；百度 AI Infra 提前批一面，4 月 13 日；[腾讯 CDG AI Infra 框架侧一面](https://www.nowcoder.com/feed/main/detail/6bbfaca62dc64d45851f3ea6c48ff168)；[BIGO 音频算法工程师一面](https://www.nowcoder.com/discuss/924359576990781440)；[字节 AI 应用开发二面](https://www.nowcoder.com/feed/main/detail/7e8a821479a649fd914e449d312eeb95)；[面壁智能大模型评测算法实习一面](https://www.nowcoder.com/discuss/954395043299590144)；[华为 AI 应用一面](https://www.nowcoder.com/feed/main/detail/dc5adbfe1fda4a53a6229acba2fe113e)；[字节跳动交易与广告 AI 全栈实习面试](https://www.nowcoder.com/feed/main/detail/406c2c0d878f4e2fb354b63d9a701bb8) |
 | 单链表去重 | 阿里云 AI Infra 一面，4 月 13 日 |
 | 拓扑排序 / 课程表 II（输出可行顺序）、二叉树中序遍历、满二叉树性质 | 三星 AI Infra 实习一面，5 月 1 日；[字节 Agent 后端终面](https://www.nowcoder.com/feed/main/detail/1dd33c4b7bda453a82f7d645bde7f3ff) |
 | 买卖股票的最佳时机 I / II | 抖音搜推 AI Infra 一面，5 月 1 日；[快手 AI Infra 面经（版本未注明）](https://www.nowcoder.com/feed/main/detail/c582fdfbc29d4c93ac9044005ad0a311) |
