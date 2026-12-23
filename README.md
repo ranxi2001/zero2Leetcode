@@ -19,6 +19,8 @@
 
 Zero2Leetcode 面向准备校招、社招及转码的学习者，将 Python 基础、数据结构、算法题解、企业笔试真题和面试训练串成一条学习路线。在线练习场与 AI 教练提供代码运行、样例验证和解题指导。
 
+> **赞助商**：<img src="assets/images/sponsor-tosky.png" width="18" alt="Tosky"> [Tosky · AI API 服务](https://tosky.io/) — Claude / GPT / Gemini 一个 Key 全部搞定，按量付费，不降智，全网最低价
+
 ### 核心能力
 
 | 能力 | 内容 |
