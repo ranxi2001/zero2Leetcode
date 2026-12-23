@@ -1333,6 +1333,10 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
    ============================================= */
 .hero-sponsor {
     margin-top: var(--spacing-xl);
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+    max-width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1342,7 +1346,6 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
     align-items: center;
     gap: var(--spacing-md);
     width: 100%;
-    max-width: 560px;
     margin-bottom: var(--spacing-md);
 }
 .hero-sponsor-line {
@@ -1360,8 +1363,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-lg);
-    max-width: 560px;
-    width: 100%;
+    max-width: 100%;
+    width: fit-content;
     padding: var(--spacing-md) var(--spacing-lg);
     background: var(--bg-card);
     border: 1px dashed var(--border-hover);
@@ -1397,6 +1400,7 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
 .sponsor-desc {
     font-size: 0.85rem;
     color: var(--text-secondary);
+    white-space: nowrap;
 }
 .sponsor-cta {
     margin-left: auto;
@@ -1417,5 +1421,8 @@ html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0
     }
     .sponsor-cta {
         margin-left: 0;
+    }
+    .sponsor-desc {
+        white-space: normal;
     }
 }
