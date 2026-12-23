@@ -1328,3 +1328,70 @@ html[data-theme="light"] .nav-toggle span {
 html[data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg-primary); }
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); }
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.18); }
+/* =============================================
+   赞助商区块（首页 Hero 下方，广告位样式，与站内功能区隔）
+   ============================================= */
+.sponsor {
+    padding: var(--spacing-xl) 0 var(--spacing-sm);
+    text-align: center;
+}
+.sponsor-caption {
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-md);
+}
+.sponsor-card {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    max-width: 560px;
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--bg-card);
+    border: 1px dashed var(--border-hover);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    text-align: left;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+.sponsor-card:hover {
+    border-color: var(--text-muted);
+    background: var(--bg-card-hover);
+}
+.sponsor-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.sponsor-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+}
+.sponsor-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+.sponsor-cta {
+    margin-left: auto;
+    flex: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-hover);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0.9rem;
+}
+@media (max-width: 560px) {
+    .sponsor-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+    .sponsor-cta {
+        margin-left: 0;
+    }
+}
