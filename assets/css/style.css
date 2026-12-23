@@ -1329,17 +1329,32 @@ html[data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg-primar
 html[data-theme="light"] ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.1); }
 html[data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: rgba(0, 0, 0, 0.18); }
 /* =============================================
-   赞助商区块（首页 Hero 下方，广告位样式，与站内功能区隔）
+   赞助商区块（Hero 内紧贴按钮下方，横线分隔，广告位样式）
    ============================================= */
-.sponsor {
-    padding: var(--spacing-xl) 0 var(--spacing-sm);
-    text-align: center;
+.hero-sponsor {
+    margin-top: var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
-.sponsor-caption {
-    font-size: 0.72rem;
+.hero-sponsor-divider {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    width: 100%;
+    max-width: 560px;
+    margin-bottom: var(--spacing-md);
+}
+.hero-sponsor-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
+}
+.hero-sponsor-caption {
+    font-size: 0.68rem;
     letter-spacing: 0.35em;
     color: var(--text-muted);
-    margin-bottom: var(--spacing-md);
+    white-space: nowrap;
 }
 .sponsor-card {
     display: inline-flex;
